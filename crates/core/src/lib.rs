@@ -16,6 +16,7 @@ pub mod paths;
 pub mod preferences;
 pub mod recognition;
 pub mod text;
+pub mod vault;
 
 pub use error::{Error, Result};
 pub use language::Language;

@@ -1,6 +1,6 @@
 //! The clipboard.
 
-use arboard::{LinuxClipboardKind, SetExtLinux as _};
+use arboard::{GetExtLinux as _, LinuxClipboardKind, SetExtLinux as _};
 
 use crate::Result;
 
@@ -8,6 +8,8 @@ use crate::Result;
 /// a clipboard manager.
 pub struct Clipboard {
     clipboard: arboard::Clipboard,
+    /// The newest text of ours.
+    ours: String,
 }
 
 impl std::fmt::Debug for Clipboard {
@@ -19,11 +21,12 @@ impl std::fmt::Debug for Clipboard {
 impl Clipboard {
     /// Connects to the desktop's clipboard.
     pub fn new() -> Result<Clipboard> {
-        Ok(Clipboard { clipboard: arboard::Clipboard::new()? })
+        Ok(Clipboard { clipboard: arboard::Clipboard::new()?, ours: String::new() })
     }
 
     /// Offers a text for Ctrl + V.
     pub fn copy(&mut self, text: &str) -> Result<()> {
+        text.clone_into(&mut self.ours);
         Ok(self.clipboard.set_text(text)?)
     }
 
@@ -33,6 +36,18 @@ impl Clipboard {
         self.copy(text)?;
         // not every Wayland desktop has a selection
         let _ = self.clipboard.set().clipboard(LinuxClipboardKind::Primary).text(text);
+        Ok(())
+    }
+
+    /// Takes our text back, unless something else has been copied since. An empty text replaces it: when there
+    /// is nothing at all, the clipboard manager of the desktop brings back what it has seen last.
+    pub fn forget(&mut self) -> Result<()> {
+        for kind in [LinuxClipboardKind::Clipboard, LinuxClipboardKind::Primary] {
+            if self.clipboard.get().clipboard(kind).text().is_ok_and(|text| text == self.ours) {
+                self.clipboard.set().clipboard(kind).text("")?;
+            }
+        }
+        self.ours.clear();
         Ok(())
     }
 }

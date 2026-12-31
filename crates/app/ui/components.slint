@@ -1,6 +1,7 @@
 // The building blocks of every page.
 
 import { Theme } from "theme.slint";
+import { Privacy } from "privacy.slint";
 
 /// Children side by side, from the right in languages written that way. Text in it stays on one line:
 /// where it may need more, a grid with `Theme.column` does the same.
@@ -420,6 +421,34 @@ export component ListView inherits Rectangle {
     }
 }
 
+/// A place for what somebody has said. A veil lies over it when it must not get into a picture of the screen.
+export component Words inherits Rectangle {
+    /// There is nothing to hide.
+    in property <bool> empty;
+    area := TouchArea {
+        @children
+        if !root.empty && (Privacy.covered || (Privacy.careful && !area.has-hover)): Rectangle {
+            background: Theme.field;
+            border-radius: 10px;
+            Row {
+                padding-left: 16px;
+                padding-right: 16px;
+                alignment: center;
+                Icon { source: @image-url("../assets/icons/hidden.svg"); }
+                Label {
+                    text: Privacy.covered ? @tr("Covered because of a screenshot. Click to see it.") : @tr("Move the mouse here to read it");
+                    color: Theme.muted;
+                    overflow: elide;
+                }
+            }
+            if Privacy.covered: TouchArea {
+                mouse-cursor: pointer;
+                clicked => { Privacy.uncover(); }
+            }
+        }
+    }
+}
+
 /// Where the user writes what to look for.
 export component SearchField inherits Rectangle {
     in-out property <string> text <=> input.text;
@@ -501,40 +530,47 @@ export component TextBox inherits Rectangle {
     border-color: input.has-focus ? Theme.accent : Theme.line;
     forward-focus: input;
 
-    scroll := Scroll {
-        x: 12px;
-        y: 10px;
-        width: root.width - 24px;
-        height: root.height - 20px;
-        content-height: max(self.height, input.preferred-height);
-        input := TextInput {
-            width: scroll.width - 10px;
-            height: max(scroll.height, self.preferred-height);
-            font-family: Theme.font;
-            font-size: Theme.body + 1px;
-            color: Theme.text;
-            selection-background-color: Theme.accent;
-            selection-foreground-color: Theme.on-accent;
-            single-line: false;
-            wrap: word-wrap;
-            horizontal-alignment: root.rtl ? right : left;
-            accessible-role: text-input;
-            accessible-label: root.placeholder;
-            edited => { root.edited(self.text); }
-            cursor-position-changed(cursor) => {
-                if (cursor.y + scroll.top < 0px) {
-                    scroll.top = -cursor.y;
-                } else if (cursor.y + 26px + scroll.top > scroll.height) {
-                    scroll.top = scroll.height - cursor.y - 26px;
+    Words {
+        x: 2px;
+        y: 2px;
+        width: root.width - 4px;
+        height: root.height - 4px;
+        empty: input.text == "";
+        scroll := Scroll {
+            x: 10px;
+            y: 8px;
+            width: root.width - 24px;
+            height: root.height - 20px;
+            content-height: max(self.height, input.preferred-height);
+            input := TextInput {
+                width: scroll.width - 10px;
+                height: max(scroll.height, self.preferred-height);
+                font-family: Theme.font;
+                font-size: Theme.body + 1px;
+                color: Theme.text;
+                selection-background-color: Theme.accent;
+                selection-foreground-color: Theme.on-accent;
+                single-line: false;
+                wrap: word-wrap;
+                horizontal-alignment: root.rtl ? right : left;
+                accessible-role: text-input;
+                accessible-label: root.placeholder;
+                edited => { root.edited(self.text); }
+                cursor-position-changed(cursor) => {
+                    if (cursor.y + scroll.top < 0px) {
+                        scroll.top = -cursor.y;
+                    } else if (cursor.y + 26px + scroll.top > scroll.height) {
+                        scroll.top = scroll.height - cursor.y - 26px;
+                    }
                 }
             }
-        }
-        if input.text == "" && input.preedit-text == "": Hint {
-            y: 0;
-            width: scroll.width - 10px;
-            font-size: Theme.body;
-            text: root.placeholder;
-            vertical-alignment: top;
+            if input.text == "" && input.preedit-text == "": Hint {
+                y: 0;
+                width: scroll.width - 10px;
+                font-size: Theme.body;
+                text: root.placeholder;
+                vertical-alignment: top;
+            }
         }
     }
 }

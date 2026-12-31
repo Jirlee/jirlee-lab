@@ -26,6 +26,15 @@ pub enum Error {
     /// A desktop portal is missing or refused.
     #[error("the desktop portal refused: {0}")]
     Portal(String),
+    /// The password store is there but closed, and the user did not open it.
+    #[error("the password store of the desktop is locked")]
+    PasswordStoreLocked,
+    /// The password store does not work, or there is none although the key must be in one.
+    #[error("the password store of the desktop does not answer: {0}")]
+    PasswordStore(String),
+    /// Something of this app could not be read or written.
+    #[error(transparent)]
+    Core(#[from] jirlee_core::Error),
     /// The clipboard could not be filled.
     #[error("the clipboard cannot be used: {0}")]
     Clipboard(String),
@@ -40,6 +49,12 @@ pub enum Error {
 impl From<ashpd::Error> for Error {
     fn from(error: ashpd::Error) -> Error {
         Error::Portal(error.to_string())
+    }
+}
+
+impl From<zbus::Error> for Error {
+    fn from(error: zbus::Error) -> Error {
+        Error::PasswordStore(error.to_string())
     }
 }
 

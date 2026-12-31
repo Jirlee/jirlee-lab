@@ -13,6 +13,8 @@ pub enum Key {
     TalkUp,
     /// Escape went down.
     Escape,
+    /// The key that takes a screenshot went down. On Wayland the desktop does not tell.
+    Print,
     /// Any other key went down. Which one is not looked at.
     Other,
 }
@@ -48,6 +50,23 @@ impl Keyboard {
     pub fn take_escape(&self, take: bool) -> Result<()> {
         match &self.system {
             System::X11(keyboard) => keyboard.take_escape(take),
+            System::Wayland(_) => Ok(()),
+        }
+    }
+
+    /// Hides these windows of ours, named by their numbers on X11, the moment the Print key goes down. Only
+    /// [`Keyboard::open_curtains`] shows them again.
+    pub fn hang_curtains(&self, windows: &[u32]) -> Result<()> {
+        match &self.system {
+            System::X11(keyboard) => keyboard.hang_curtains(windows),
+            System::Wayland(_) => Ok(()),
+        }
+    }
+
+    /// Shows the windows again, once there is nothing on them that must not be seen.
+    pub fn open_curtains(&self) -> Result<()> {
+        match &self.system {
+            System::X11(keyboard) => keyboard.open_curtains(),
             System::Wayland(_) => Ok(()),
         }
     }

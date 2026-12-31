@@ -126,6 +126,15 @@ impl Files {
         }
     }
 
+    /// Takes away the recordings that have been written down. The files next to them belong to the user.
+    pub fn forget(&self) {
+        for index in (0..self.rows.row_count()).rev() {
+            if self.rows.row_data(index).is_some_and(|row| row.copyable) {
+                self.remove(index as i32);
+            }
+        }
+    }
+
     fn report(&self, app: &App, id: u64, report: Report) {
         let mut recordings = self.recordings.borrow_mut();
         let Some(index) = recordings.iter().position(|r| r.id == id) else { return };

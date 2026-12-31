@@ -4,7 +4,7 @@ import { Theme } from "theme.slint";
 import { Row, Label, Icon, Pressable } from "components.slint";
 
 /// What has just happened.
-export enum Said { nothing, copied, not-copied, deleted, saved, not-saved, learned }
+export enum Said { nothing, copied, not-copied, deleted, not-deleted, saved, not-saved, learned }
 
 export global Toast {
     in property <Said> said;
@@ -14,7 +14,7 @@ export global Toast {
 }
 
 export component ToastView inherits Rectangle {
-    private property <bool> bad: self.said == Said.not-copied || self.said == Said.not-saved;
+    private property <bool> bad: self.said == Said.not-copied || self.said == Said.not-deleted || self.said == Said.not-saved;
     /// Stays the same while the message leaves.
     private property <Said> said: Said.copied;
     private property <bool> here: Toast.said != Said.nothing;
@@ -52,6 +52,7 @@ export component ToastView inherits Rectangle {
             text: root.said == Said.copied ? @tr("Copied")
                 : root.said == Said.not-copied ? @tr("The text could not be copied.")
                 : root.said == Said.deleted ? @tr("Deleted")
+                : root.said == Said.not-deleted ? @tr("Not everything could be deleted.")
                 : root.said == Said.saved ? @tr("Saved")
                 : root.said == Said.not-saved ? @tr("The file could not be saved.")
                 : @tr("Saved. From now on it is written like this.");

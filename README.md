@@ -52,6 +52,8 @@ Bi kurdî biaxive û Jirlee Lab gotinên te dike nivîs, li cihê ku nîşander�
 | **Find it again** | Search the history, star what matters, and undo what you deleted by mistake. You can also switch the history off. |
 | **Never talk to a silent microphone** | It tells you when no sound arrives, and the settings let you try it. |
 | **Keep it private** | Your voice never leaves your computer. The internet is needed once, to download the language model. |
+| **Lock your history** | It is encrypted, and the key is in the password store of your desktop. One button deletes everything you have said, together with the key. |
+| **Stay off screenshots** | On X11, your words are covered when you press the Print key or open a program for screenshots. No Linux app can prevent every screenshot, so you can also choose never to show your words. |
 
 <div align="center">
 

@@ -5,6 +5,7 @@ mod dictation;
 mod emblem;
 mod pages;
 mod panel;
+mod privacy;
 mod saving;
 mod toast;
 mod ui;

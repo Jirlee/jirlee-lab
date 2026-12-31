@@ -29,6 +29,7 @@ use crate::pages::{
     settings::{self, MicrophoneTrial},
 };
 use crate::panel::FloatingPanel;
+use crate::privacy::Privacy;
 use crate::toast::Toast;
 use crate::ui::{self, Appearance, MainWindow, Page, Said, Theme, Tray};
 
@@ -47,6 +48,7 @@ pub struct App {
     pub correction: Correction,
     pub languages: Languages,
     pub trial: MicrophoneTrial,
+    pub privacy: Privacy,
     pub toast: Toast,
     clipboard: RefCell<Option<Clipboard>>,
     /// Looks for the microphone, but only while somebody can see the result.
@@ -88,6 +90,7 @@ pub fn run(instance: &Instance, request: Request, hidden: bool) -> Result<(), Bo
         correction: Correction::default(),
         languages: Languages::default(),
         trial: MicrophoneTrial::default(),
+        privacy: Privacy::default(),
         toast: Toast::default(),
         clipboard: RefCell::default(),
         watch: RefCell::default(),
@@ -120,6 +123,7 @@ impl App {
             with(|app| {
                 *app.watch.borrow_mut() = None;
                 app.trial.stop(app);
+                ui::Privacy::get(&app.window).set_covered(false);
             });
             CloseRequestResponse::HideWindow
         });
@@ -136,6 +140,7 @@ impl App {
         self.history.connect(self);
         self.correction.connect(self);
         self.languages.connect(self);
+        self.privacy.connect(self);
         Toast::connect(self);
         settings::connect(self, words);
         self.apply_preferences();
@@ -155,6 +160,8 @@ impl App {
         if watch.is_none() {
             *watch = Some(Watch::start(|found| later(move |app| app.dictation.show_microphone(app, &found))));
         }
+        self.privacy.guard(self);
+        self.history.ask_once(self);
     }
 
     /// Opens a page, in front of everything else.
@@ -218,6 +225,7 @@ impl App {
             theme.set_rtl(rtl);
             theme.set_appearance(appearance);
         }
+        self.privacy.apply(self);
         self.dictation.apply(self);
         self.languages.refresh(self);
         self.files.refresh(self);
@@ -232,6 +240,13 @@ impl App {
             None => Clipboard::new()?,
         };
         act(clipboard.insert(open))
+    }
+
+    /// Takes back the text that waits in the clipboard, if it is one of ours.
+    pub fn forget_clipboard(&self) {
+        if let Some(Err(e)) = self.clipboard.borrow_mut().as_mut().map(Clipboard::forget) {
+            eprintln!("jirlee-lab: {e}");
+        }
     }
 
     /// Copies a text for the user to paste.

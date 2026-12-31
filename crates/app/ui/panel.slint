@@ -4,6 +4,7 @@ import { Theme } from "theme.slint";
 import { Row, Label, Caption, Icon, Knob, Pressable } from "components.slint";
 import { Emblem, Painted } from "emblem.slint";
 import { Names } from "pages/settings.slint";
+import { Repaint } from "privacy.slint";
 
 export enum Stage { preparing, listening, writing, done, copied, nothing, failed }
 
@@ -26,6 +27,8 @@ export component Panel inherits Window {
     in-out property <bool> quiet;
     /// Why it failed.
     in property <Trouble> trouble;
+    /// The words are not shown, only that they arrive.
+    in property <bool> veiled;
     /// There is nobody to blend the corners with what is behind the window.
     in property <bool> opaque;
     callback other-language();
@@ -48,6 +51,8 @@ export component Panel inherits Window {
         : root.stage == Stage.copied ? @tr("Copied. Paste it with Ctrl + V")
         : root.stage == Stage.preparing ? @tr("One moment…")
         : root.stage == Stage.writing ? @tr("Writing…")
+        : root.stage == Stage.done ? @tr("Written")
+        : root.veiled && !root.silent ? @tr("Listening. Your words stay hidden.")
         : @tr("Speak now");
 
     title: "Jirlee Lab";
@@ -111,7 +116,7 @@ export component Panel inherits Window {
                 min-width: 0px;
                 height: 78px;
                 clip: true;
-                if root.silent || (!root.live && root.stage != Stage.done): Label {
+                if root.silent || root.veiled || (!root.live && root.stage != Stage.done): Label {
                     width: 100%;
                     height: 100%;
                     text: root.message;
@@ -119,7 +124,7 @@ export component Panel inherits Window {
                     font-size: Theme.large;
                     color: root.deaf ? Theme.danger : root.live ? Theme.muted : Theme.text;
                 }
-                if !root.silent && (root.live || root.stage == Stage.done): Text {
+                if !root.silent && !root.veiled && (root.live || root.stage == Stage.done): Text {
                     y: self.height > parent.height ? parent.height - self.height : (parent.height - self.height) / 2;
                     width: 100%;
                     height: self.preferred-height;
@@ -167,4 +172,6 @@ export component Panel inherits Window {
             if !root.live: Rectangle { width: 16px; }
         }
     }
+
+    Repaint { }
 }

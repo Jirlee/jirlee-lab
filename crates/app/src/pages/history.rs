@@ -1,27 +1,33 @@
 //! The page with earlier dictations.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use std::thread;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use jirlee_core::history::{Entry, History as Store};
 use jirlee_core::text::mentions;
-use jirlee_core::{Language, paths};
-use slint::{Global as _, Model as _, ModelRc, VecModel};
+use jirlee_core::{Error, Language, paths};
+use jirlee_platform::secrets;
+use slint::{ComponentHandle as _, Global as _, Model as _, ModelRc, VecModel};
 
 use crate::app::{self, App};
 use crate::saving;
-use crate::ui::{self, Age, Paper, Said};
+use crate::ui::{self, Age, KeyPlace, Lock, Paper, Said};
 
 /// Earlier dictations, in the file and on the page.
 pub struct History {
     store: RefCell<Store>,
     rows: Rc<VecModel<ui::Entry>>,
+    /// The latest attempt to get the key. The answers to earlier ones do not count.
+    attempt: Cell<u64>,
+    /// The user has been asked for the password once. More often would be a nuisance.
+    has_asked: Cell<bool>,
 }
 
 impl History {
     pub fn new() -> History {
-        History { store: RefCell::new(Store::open(paths::history_file())), rows: Rc::default() }
+        History { store: RefCell::new(Store::new(paths::history_file())), rows: Rc::default(), attempt: Cell::default(), has_asked: Cell::default() }
     }
 
     pub fn connect(&self, app: &App) {
@@ -50,6 +56,11 @@ impl History {
                 entry.into_iter().for_each(|entry| saving::save(app, paper, entry.language, vec![entry.text]));
             });
         });
+        page.on_unlock(|| app::with(|app| app.history.fetch_key(true)));
+        page.on_begin_again(|| app::with(|app| app.history.erase(app)));
+        if app.preferences.borrow().history || self.store.borrow().has_file() {
+            self.fetch_key(false);
+        }
         page.on_opened(|| {
             app::with(|app| {
                 let page = ui::History::get(&app.window);
@@ -65,7 +76,83 @@ impl History {
     pub fn add(&self, app: &App, language: Language, text: &str) {
         if app.preferences.borrow().history {
             self.change(app, |store| store.add(language, text.to_owned()));
+            if self.store.borrow().is_locked() {
+                // a question for the password would now take the cursor away from where the text goes
+                self.fetch_key(false);
+            }
         }
+    }
+
+    /// Lets the desktop ask for the password if it is needed, but only once by itself.
+    pub fn ask_once(&self, app: &App) {
+        if ui::History::get(&app.window).get_lock() == Lock::Locked && !self.has_asked.replace(true) {
+            self.fetch_key(true);
+        }
+    }
+
+    /// Gets the key. That may take as long as the user needs to type a password, so another thread does it.
+    fn fetch_key(&self, ask: bool) {
+        self.attempt.set(self.attempt.get() + 1);
+        let (attempt, may_create) = (self.attempt.get(), !self.store.borrow().is_sealed());
+        thread::spawn(move || {
+            let found = secrets::key(ask, may_create);
+            app::later(move |app| {
+                if app.history.attempt.get() == attempt {
+                    app.history.unlock(app, found);
+                }
+            });
+        });
+    }
+
+    fn unlock(&self, app: &App, found: jirlee_platform::Result<Option<secrets::Found>>) {
+        let page = ui::History::get(&app.window);
+        let lock = match found {
+            Ok(None) => Lock::Lost,
+            Ok(Some(found)) => match self.store.borrow_mut().unlock(found.key) {
+                Err(Error::OtherKey) => Lock::Lost,
+                result => {
+                    if let Err(e) = result {
+                        eprintln!("jirlee-lab: {e}");
+                    }
+                    ui::Settings::get(&app.window).set_key_place(match found.place {
+                        secrets::Place::PasswordStore => KeyPlace::PasswordStore,
+                        secrets::Place::File => KeyPlace::File,
+                    });
+                    Lock::Open
+                }
+            },
+            Err(e) => {
+                eprintln!("jirlee-lab: {e}");
+                Lock::Locked
+            }
+        };
+        page.set_lock(lock);
+        if app.window.window().is_visible() {
+            self.ask_once(app);
+        }
+        self.refresh(app);
+    }
+
+    /// Deletes everything together with the key, and goes on with a new one.
+    pub fn erase(&self, app: &App) {
+        // an answer that is still on its way would bring the old key back
+        self.attempt.set(self.attempt.get() + 1);
+        let erased = self.store.borrow_mut().erase().inspect_err(|e| eprintln!("jirlee-lab: {e}"));
+        thread::spawn(|| {
+            // without the file it is a key to nothing
+            if let Err(e) = secrets::forget_key() {
+                eprintln!("jirlee-lab: {e}");
+            }
+            app::later(|app| {
+                if app.preferences.borrow().history {
+                    app.history.fetch_key(false);
+                }
+            });
+        });
+        ui::History::get(&app.window).set_lock(Lock::Open);
+        // this also throws away what could have been taken back
+        app.toast.say(app, if erased.is_ok() { Said::Deleted } else { Said::NotDeleted });
+        self.refresh(app);
     }
 
     /// Gives a dictation another text.

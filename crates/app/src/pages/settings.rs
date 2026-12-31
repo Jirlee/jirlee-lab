@@ -5,7 +5,7 @@ use std::fs;
 use std::time::Duration;
 
 use jirlee_core::dictation::{TalkKey, TalkMode};
-use jirlee_core::preferences::Appearance;
+use jirlee_core::preferences::{Appearance, WordsOnScreen};
 use jirlee_core::text::WordList;
 use jirlee_core::{files, paths};
 use jirlee_platform::autostart;
@@ -16,6 +16,7 @@ use crate::ui::{self, Hearing, at};
 use crate::work::trial::Trial;
 
 const APPEARANCES: [Appearance; 3] = [Appearance::System, Appearance::Light, Appearance::Dark];
+const WORDS: [WordsOnScreen; 3] = [WordsOnScreen::Always, WordsOnScreen::UntilScreenshot, WordsOnScreen::Never];
 const MODES: [TalkMode; 3] = [TalkMode::TapOrHold, TalkMode::Hold, TalkMode::Tap];
 
 /// As loud as somebody who speaks into the microphone, from 0 to 1.
@@ -85,6 +86,7 @@ pub fn connect(app: &App, words: &str) {
     page.set_paste(preferences.paste);
     page.set_hush(preferences.hush);
     page.set_history(preferences.history);
+    page.set_words_on_screen(place(&WORDS, preferences.words_on_screen));
     page.set_autostart(autostart::is_enabled());
     page.set_words(words.into());
     page.set_desktop_keys(jirlee_platform::is_wayland());
@@ -132,6 +134,7 @@ fn changed(app: &App) {
         p.paste = page.get_paste();
         p.hush = page.get_hush();
         p.history = page.get_history();
+        p.words_on_screen = at(&WORDS, page.get_words_on_screen());
     });
     app.apply_preferences();
 }

@@ -25,9 +25,14 @@ pub fn state_dir() -> PathBuf {
     project().and_then(|p| p.state_dir().map(PathBuf::from)).unwrap_or_default()
 }
 
-/// Earlier dictations, usually `~/.local/state/jirlee-lab/history.json`.
+/// Earlier dictations, encrypted. Usually `~/.local/state/jirlee-lab/history.sealed`.
 pub fn history_file() -> PathBuf {
-    state_dir().join("history.json")
+    state_dir().join("history.sealed")
+}
+
+/// The key to them on a desktop that has no place for passwords, usually `~/.local/share/jirlee-lab/history.key`.
+pub fn key_file() -> PathBuf {
+    project().map_or_else(|| PathBuf::from("history.key"), |p| p.data_dir().join("history.key"))
 }
 
 /// The user's own names and rewriting rules, usually `~/.config/jirlee-lab/words.txt`.
