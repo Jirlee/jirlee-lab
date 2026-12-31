@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Jirlee Lab
+GenericName=Voice typing
+GenericName[ckb]=نووسین بە دەنگ
+GenericName[ku]=Nivîsîna bi deng
+Comment=Speak Kurdish and it is written where your cursor is
+Comment[ckb]=بە کوردی قسە بکە، لە شوێنی نیشاندەرەکەت دەنووسرێت
+Comment[ku]=Bi kurdî biaxive, li cihê nîşanderê te tê nivîsandin
+Exec=jirlee-lab
+Icon=io.github.jirlee.JirleeLab
+Terminal=false
+Categories=Utility;Accessibility;
+Keywords=dictation;speech;voice;transcribe;subtitles;kurdish;sorani;kurmanji;
+StartupWMClass=io.github.jirlee.JirleeLab
+Actions=Toggle;
+
+[Desktop Action Toggle]
+Name=Dictate
+Name[ckb]=بە دەنگ بنووسە
+Name[ku]=Bi deng binivîse
+Exec=jirlee-lab toggle

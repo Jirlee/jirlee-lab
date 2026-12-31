@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.jirlee.JirleeLab</id>
+  <name>Jirlee Lab</name>
+  <summary>Voice typing in Kurdish, on your own computer</summary>
+  <summary xml:lang="ckb">نووسینی کوردی بە دەنگ، لە کۆمپیوتەری خۆت</summary>
+  <summary xml:lang="ku">Nivîsîna kurdî bi deng, li ser komputera te</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.jirlee"><name>Team Jirlee</name></developer>
+  <url type="homepage">https://jirlee.com</url>
+  <url type="vcs-browser">https://github.com/Jirlee/jirlee-lab</url>
+  <url type="bugtracker">https://github.com/Jirlee/jirlee-lab/issues</url>
+  <description>
+    <p>Press a key, speak Sorani or Kurmanji, and the text appears where your cursor is, in any program. It also writes down recordings and makes subtitles. Everything runs on your computer: your voice is never sent anywhere.</p>
+    <p>English works as well. Jirlee Lab uses Telegram's open-source engine tinyasr and is not affiliated with Telegram.</p>
+  </description>
+  <launchable type="desktop-id">io.github.jirlee.JirleeLab.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The first page</caption>
+      <image>https://raw.githubusercontent.com/Jirlee/jirlee-lab/main/docs/first-page-en-dark.png</image>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <binary>jirlee-lab</binary>
+    <binary>jirlee-cli</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.0" date="2026-12-31">
+      <url>https://github.com/Jirlee/jirlee-lab/releases/tag/v0.2.0</url>
+    </release>
+  </releases>
+</component>

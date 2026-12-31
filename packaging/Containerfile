@@ -1,0 +1,33 @@
+# The command-line tool with its Kurdish model, ready to use without the internet.
+#
+#   podman build -f packaging/Containerfile -t jirlee-lab .
+#   podman run --rm -v "$PWD:/work:z" jirlee-lab transcribe talk.mp3
+#
+# MODELS names the languages that are built in; `--build-arg MODELS="ckb en"` adds English.
+
+FROM docker.io/library/rust:1.95-slim-trixie AS build
+WORKDIR /source
+COPY . .
+# One file that needs no libraries. musl would do that too, but recognition is a fifth slower with it.
+RUN RUSTFLAGS="-C target-feature=+crt-static" \
+    cargo install --locked --path crates/cli --target host-tuple --root /app
+ARG MODELS="ckb"
+RUN set -e; for language in $MODELS; do \
+        /app/bin/jirlee-cli --models-dir /models models download "$language"; \
+    done; chmod -R a+rX /models
+
+FROM scratch
+LABEL org.opencontainers.image.title="Jirlee Lab" \
+      org.opencontainers.image.vendor="Team Jirlee" \
+      org.opencontainers.image.url="https://jirlee.com" \
+      org.opencontainers.image.source="https://github.com/Jirlee/jirlee-lab" \
+      org.opencontainers.image.description="Kurdish speech to text, for Sorani and Kurmanji. Runs offline." \
+      org.opencontainers.image.licenses="GPL-3.0-or-later AND Apache-2.0 AND MIT"
+COPY --from=build /app/bin/jirlee-cli /jirlee-cli
+COPY --from=build /models /models
+COPY LICENSE NOTICE /licenses/
+COPY vendor/tinyasr/LICENSE /licenses/tinyasr-LICENSE
+ENV JIRLEE_MODELS=/models
+WORKDIR /work
+ENTRYPOINT ["/jirlee-cli"]
+CMD ["--help"]

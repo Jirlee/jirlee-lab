@@ -1,0 +1,5 @@
+# what the image does not need; Podman reads this file as well
+.git
+dist
+docs
+**/target
