@@ -1,0 +1,121 @@
+// Corrects a dictation, and learns from it.
+
+import { Theme } from "../theme.slint";
+import { Row, Label, Hint, Heading, Card, Button, Look, TextBox, Switch, Scroll } from "../components.slint";
+import { Names } from "settings.slint";
+
+/// Words that the user has written differently.
+export struct Change {
+    heard: string,
+    written: string,
+    /// It should be written like this from now on.
+    kept: bool,
+}
+
+export global Correction {
+    in-out property <bool> open;
+    in-out property <string> text;
+    in property <int> language;
+    in property <[Change]> changes;
+    callback edited();
+    callback keep(index: int, kept: bool);
+    callback save();
+}
+
+/// Lies over the whole window until it is saved or left.
+export component CorrectionView inherits Rectangle {
+    /// The cursor is in the text.
+    out property <bool> writing: Correction.open && box.has-focus;
+    public function paste() { box.paste(); }
+
+    private property <float> here: Correction.open ? 1 : 0;
+    animate here { duration: 220ms; easing: ease-out-quad; }
+    visible: self.here > 0;
+    opacity: self.here;
+    background: #000000a0;
+    changed visible => {
+        if (self.visible) { box.focus(); }
+    }
+
+    function leave() {
+        box.leave();
+        Correction.open = false;
+    }
+    function save() {
+        box.leave();
+        Correction.save();
+    }
+
+    // nothing below can be pressed, and a press beside the card leaves
+    TouchArea { clicked => { root.leave(); } }
+
+    keys := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                root.leave();
+                return accept;
+            }
+            if (event.text == Key.Return && event.modifiers.control) {
+                root.save();
+                return accept;
+            }
+            reject
+        }
+
+        Card {
+            width: min(root.width - 120px, 640px);
+            height: content.preferred-height;
+            y: (root.height - self.height) / 2 + (1 - root.here) * 24px;
+            drop-shadow-color: Theme.shadow;
+            drop-shadow-offset-y: 14px;
+            drop-shadow-blur: 44px;
+            TouchArea { }
+            content := VerticalLayout {
+                padding: 24px;
+                spacing: 14px;
+                alignment: start;
+                Heading { text: @tr("Correct the text"); }
+                box := TextBox {
+                    height: 132px;
+                    rtl: Names.rtl(Correction.language);
+                    placeholder: @tr("Speak now");
+                    text <=> Correction.text;
+                    edited => { Correction.edited(); }
+                }
+                if Correction.changes.length == 0: Hint { text: @tr("Change a word that was misheard, and Jirlee Lab can learn it."); }
+                if Correction.changes.length > 0: Label { text: @tr("Always write it like this from now on?"); font-weight: 600; }
+                if Correction.changes.length > 0: Scroll {
+                    height: min(Correction.changes.length, 3) * 48px;
+                    content-height: Correction.changes.length * 48px;
+                    for change[index] in Correction.changes: Rectangle {
+                        y: index * 48px;
+                        width: parent.width;
+                        height: 42px;
+                        border-radius: 10px;
+                        background: Theme.field;
+                        border-width: 1px;
+                        border-color: change.kept ? Theme.accent : Theme.line;
+                        Row {
+                            padding-left: 14px;
+                            padding-right: 14px;
+                            // in the order of reading: first what was heard
+                            Label { text: change.heard; color: Theme.muted; overflow: elide; }
+                            Label { text: Theme.rtl ? "←" : "→"; color: Theme.muted; }
+                            Label { horizontal-stretch: 1; text: change.written; font-weight: 700; color: Theme.accent; overflow: elide; }
+                            Switch {
+                                label: change.heard + " → " + change.written;
+                                on: change.kept;
+                                changed(on) => { Correction.keep(index, on); }
+                            }
+                        }
+                    }
+                }
+                Row {
+                    Rectangle { horizontal-stretch: 1; }
+                    Button { text: @tr("Cancel"); clicked => { root.leave(); } }
+                    Button { look: Look.primary; text: @tr("Save"); clicked => { root.save(); } }
+                }
+            }
+        }
+    }
+}

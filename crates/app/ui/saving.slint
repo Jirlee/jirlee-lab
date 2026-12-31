@@ -1,0 +1,11 @@
+// Texts as files: which kinds there are, and what the dialog of the desktop is called.
+
+/// Plain text, or pages with the letters in them.
+export enum Paper { txt, pdf }
+
+export global Saving {
+    out property <string> as-text: @tr("Save as a text file");
+    out property <string> as-pages: @tr("Save as PDF");
+    out property <image> text-icon: @image-url("../assets/icons/txt.svg");
+    out property <image> pages-icon: @image-url("../assets/icons/pdf.svg");
+}

@@ -1,0 +1,65 @@
+// Who made it, and what else there is from them.
+
+import { Theme } from "theme.slint";
+import { Row, Label, Hint, Pressable } from "components.slint";
+
+export global Jirlee {
+    out property <string> site: "https://jirlee.com";
+    out property <string> pad: "https://pad.jirlee.com";
+    /// Opens an address in the browser of the user.
+    callback visit(address: string);
+}
+
+/// One address: its name, what it is for, and an arrow that says that it leads out of the app.
+component Way inherits Pressable {
+    in property <string> name;
+    in property <string> about;
+    in property <string> address;
+    label: root.name + ": " + root.about;
+    accessible-role: button;
+    horizontal-stretch: 1;
+    preferred-width: 0px;
+    height: 84px;
+    ring: 12px;
+    border-radius: 12px;
+    background: Theme.on-accent.with-alpha(root.hovered ? 0.16 : 0.07);
+    animate background { duration: Theme.quick; }
+    clicked => { Jirlee.visit(root.address); }
+    VerticalLayout {
+        padding: 12px;
+        padding-left: 16px;
+        padding-right: 16px;
+        alignment: center;
+        spacing: 2px;
+        Label { text: root.name + (Theme.rtl ? "  ↖" : "  ↗"); font-weight: 700; color: Theme.on-accent; }
+        Label { text: root.about; color: Theme.on-accent.with-alpha(0.82); font-size: Theme.small; overflow: elide; }
+    }
+}
+
+/// The foot of the settings, in the dark green of Jirlee.
+export component JirleeFoot inherits Rectangle {
+    background: Theme.foot;
+    border-radius: Theme.radius;
+    VerticalLayout {
+        padding: 20px;
+        spacing: 14px;
+        maker := Pressable {
+            label: @tr("Made by Team Jirlee");
+            accessible-role: button;
+            height: 34px;
+            ring: 8px;
+            clicked => { Jirlee.visit(Jirlee.site); }
+            Row {
+                spacing: 10px;
+                Label { text: maker.label; font-size: Theme.large; font-weight: 700; color: Theme.on-accent; }
+                Label { text: "jirlee.com"; color: Theme.on-accent.with-alpha(maker.hovered ? 1 : 0.75); }
+                Rectangle { horizontal-stretch: 1; }
+            }
+        }
+        Row {
+            spacing: 12px;
+            Way { name: @tr("Jirlee Dictionary"); about: @tr("Kurdish dictionary and translation"); address: Jirlee.site; }
+            Way { name: "Jirlee Pad"; about: @tr("Spell check for Hawrami"); address: Jirlee.pad; }
+        }
+    }
+}

@@ -1,0 +1,71 @@
+// A short message at the bottom of the window that goes away by itself.
+
+import { Theme } from "theme.slint";
+import { Row, Label, Icon, Pressable } from "components.slint";
+
+/// What has just happened.
+export enum Said { nothing, copied, not-copied, deleted, saved, not-saved, learned }
+
+export global Toast {
+    in property <Said> said;
+    /// It can be taken back.
+    in property <bool> undoable;
+    callback undo();
+}
+
+export component ToastView inherits Rectangle {
+    private property <bool> bad: self.said == Said.not-copied || self.said == Said.not-saved;
+    /// Stays the same while the message leaves.
+    private property <Said> said: Said.copied;
+    private property <bool> here: Toast.said != Said.nothing;
+    changed here => { if (self.here) { self.said = Toast.said; } }
+    private property <Said> now: Toast.said;
+    changed now => { if (self.here) { self.said = self.now; } }
+    private property <float> up: self.here ? 1 : 0;
+    animate up { duration: Theme.lively; easing: spring(0.2); }
+
+    visible: self.up > 0.01;
+    opacity: min(1, self.up);
+    width: all.preferred-width;
+    height: 46px;
+    border-radius: 23px;
+    background: Theme.raised;
+    border-width: 1px;
+    border-color: Theme.edge;
+    drop-shadow-color: Theme.shadow;
+    drop-shadow-offset-y: 6px;
+    drop-shadow-blur: 20px;
+    accessible-role: text;
+    accessible-label: what.text;
+
+    all := Row {
+        padding-left: 18px;
+        padding-right: Toast.undoable ? 6px : 20px;
+        spacing: 10px;
+        Icon {
+            size: 18px;
+            source: root.bad ? @image-url("../assets/icons/alert.svg") : root.said == Said.deleted ? @image-url("../assets/icons/trash.svg") : @image-url("../assets/icons/check.svg");
+            colorize: root.bad ? Theme.danger : root.said == Said.deleted ? Theme.muted : Theme.good;
+        }
+        what := Label {
+            font-weight: 600;
+            text: root.said == Said.copied ? @tr("Copied")
+                : root.said == Said.not-copied ? @tr("The text could not be copied.")
+                : root.said == Said.deleted ? @tr("Deleted")
+                : root.said == Said.saved ? @tr("Saved")
+                : root.said == Said.not-saved ? @tr("The file could not be saved.")
+                : @tr("Saved. From now on it is written like this.");
+        }
+        if Toast.undoable: back := Pressable {
+            label: @tr("Undo");
+            accessible-role: button;
+            width: word.preferred-width + 28px;
+            height: 34px;
+            ring: 17px;
+            border-radius: 17px;
+            background: back.hovered ? Theme.tint : transparent;
+            clicked => { Toast.undo(); }
+            word := Label { text: back.label; font-weight: 700; color: Theme.accent; horizontal-alignment: center; }
+        }
+    }
+}

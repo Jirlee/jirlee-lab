@@ -1,0 +1,104 @@
+import { Theme } from "../theme.slint";
+import { Row, Label, Hint, Heading, Icon, Card, Button, Look, Progress } from "../components.slint";
+import { Names } from "settings.slint";
+
+export enum ModelStage { absent, installed, loading, waiting, damaged, offline, failed }
+
+export struct Model {
+    stage: ModelStage,
+    /// Megabytes to download.
+    size: string,
+    /// From 0 to 1.
+    done: float,
+    percent: string,
+    detail: string,
+}
+
+export global Languages {
+    in property <[Model]> models;
+    callback download(index: int);
+    callback stop();
+    callback remove(index: int);
+}
+
+export component LanguagesPage inherits VerticalLayout {
+    private property <int> asking: -1;
+    padding: 24px;
+    spacing: 16px;
+    alignment: start;
+
+    Row { height: Theme.control; Heading { horizontal-stretch: 1; text: @tr("Languages"); } }
+
+    for model[index] in Languages.models: Card {
+        row := GridLayout {
+            private property <bool> busy: model.stage == ModelStage.loading || model.stage == ModelStage.waiting;
+            private property <bool> bad: model.stage == ModelStage.damaged || model.stage == ModelStage.offline || model.stage == ModelStage.failed;
+            padding: 18px;
+            spacing-horizontal: 16px;
+            VerticalLayout {
+                col: Theme.column(0, 3);
+                row: 0;
+                alignment: center;
+                Rectangle {
+                    width: 42px;
+                    height: 42px;
+                    border-radius: 21px;
+                    background: row.bad ? Theme.danger-tint : model.stage == ModelStage.installed ? Theme.good-tint : Theme.field;
+                    Icon {
+                        source: row.bad ? @image-url("../../assets/icons/alert.svg")
+                            : model.stage == ModelStage.installed ? @image-url("../../assets/icons/check.svg") : @image-url("../../assets/icons/languages.svg");
+                        colorize: row.bad ? Theme.danger : model.stage == ModelStage.installed ? Theme.good : Theme.muted;
+                    }
+                }
+            }
+            VerticalLayout {
+                col: Theme.column(1, 3);
+                row: 0;
+                horizontal-stretch: 1;
+                spacing: 5px;
+                alignment: center;
+                Label { text: Names.languages[index]; font-size: Theme.large; font-weight: 700; }
+                if row.busy: Progress { done: model.done; }
+                Hint {
+                    text: root.asking == index ? @tr("Remove it? It can be downloaded again at any time.")
+                        : model.stage == ModelStage.installed ? @tr("Installed, works without the internet")
+                        : model.stage == ModelStage.loading ? model.percent
+                        : model.stage == ModelStage.waiting ? @tr("No connection. It goes on by itself as soon as there is one.")
+                        : model.stage == ModelStage.damaged ? @tr("The file arrived damaged. Try again.")
+                        : model.stage == ModelStage.offline ? @tr("The download did not get through. What has arrived is kept.")
+                        : model.stage == ModelStage.failed ? model.detail
+                        : @tr("{} MB, downloaded once", model.size);
+                }
+            }
+            VerticalLayout {
+                col: Theme.column(2, 3);
+                row: 0;
+                alignment: center;
+                Row {
+                    if model.stage == ModelStage.absent || row.bad: Button {
+                        look: Look.primary;
+                        icon: @image-url("../../assets/icons/download.svg");
+                        text: @tr("Download");
+                        clicked => { Languages.download(index); }
+                    }
+                    if row.busy: Button { text: @tr("Stop"); clicked => { Languages.stop(); } }
+                    if model.stage == ModelStage.installed: Button {
+                        look: Look.danger;
+                        text: @tr("Remove");
+                        clicked => {
+                            if (root.asking == index) {
+                                root.asking = -1;
+                                Languages.remove(index);
+                            } else {
+                                root.asking = index;
+                            }
+                        }
+                    }
+                    if root.asking == index: Button { text: @tr("Keep"); clicked => { root.asking = -1; } }
+                }
+            }
+        }
+    }
+
+    Hint { text: @tr("The models come from Telegram's open-source project tinyasr. After the download nothing is sent or received."); }
+}

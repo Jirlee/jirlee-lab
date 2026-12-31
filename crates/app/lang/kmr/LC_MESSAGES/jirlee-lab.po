@@ -1,0 +1,432 @@
+# Northern Kurdish (Kurmanji) translation of the interface of Jirlee Lab.
+msgid ""
+msgstr ""
+"Project-Id-Version: jirlee-lab\n"
+"Language: kmr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Dictation"
+msgstr "Nivîsîna bi deng"
+
+msgid "Recordings"
+msgstr "Tomar"
+
+msgid "History"
+msgstr "Dîrok"
+
+msgid "Languages"
+msgstr "Ziman"
+
+msgid "Settings"
+msgstr "Mîheng"
+
+msgid "This language still needs its model. It is downloaded once and then works without the internet."
+msgstr "Ev ziman hê hewceyî modela xwe ye. Ew carekê tê daxistin û paşê bêyî înternetê dixebite."
+
+msgid "Download"
+msgstr "Daxe"
+
+msgid "No microphone is connected. Plug one in and it will be found by itself."
+msgstr "Tu mîkrofon ne girêdayî ye. Yekê girê bide, ew ê bixwe were dîtin."
+
+msgid "The microphone is muted. Turn it on in the sound settings of the desktop."
+msgstr "Mîkrofon bêdeng kirî ye. Di mîhengên dengê sîstemê de veke."
+
+msgid "The sound system of this computer does not answer (PipeWire or PulseAudio)."
+msgstr "Sîstema deng a vê komputerê bersiv nade (PipeWire an PulseAudio)."
+
+msgid "The microphone cannot be used right now."
+msgstr "Niha mîkrofon nayê bikaranîn."
+
+msgid "Listening…"
+msgstr "Guhdarî dike…"
+
+msgid "Speak instead of typing"
+msgstr "Li şûna nivîsînê biaxive"
+
+msgid "Hold {} and speak"
+msgstr "{} bigire û biaxive"
+
+msgid "Press {} and speak"
+msgstr "Pêl {} bike û biaxive"
+
+msgid "Let go to finish. Esc throws it away."
+msgstr "Ji bo qedandinê berde. Esc wê betal dike."
+
+msgid "Press it again to finish. Esc throws it away."
+msgstr "Ji bo qedandinê dîsa pêl bike. Esc wê betal dike."
+
+msgid "Finish"
+msgstr "Biqedîne"
+
+msgid "Start"
+msgstr "Dest pê bike"
+
+msgid "Copy"
+msgstr "Kopî bike"
+
+msgid "Clear"
+msgstr "Paqij bike"
+
+msgid "No microphone"
+msgstr "Mîkrofon tune"
+
+msgid "Your voice never leaves this computer"
+msgstr "Dengê te qet ji vê komputerê dernakeve"
+
+msgid "Choose recordings"
+msgstr "Tomaran hilbijêre"
+
+msgid "Audio and video"
+msgstr "Deng û vîdyo"
+
+msgid "Text"
+msgstr "Nivîs"
+
+msgid "This desktop has no dialog for files. Drag your recordings into this window instead."
+msgstr "Li vê sermaseyê pencereya hilbijartina pelan tune. Tomarên xwe bikişîne nav vê pencereyê."
+
+msgid "Write"
+msgstr "Binivîse"
+
+msgid "Subtitles"
+msgstr "Jêrnivîs"
+
+msgid "Whole lines"
+msgstr "Rêzên tam"
+
+msgid "Short lines"
+msgstr "Rêzên kurt"
+
+msgid "Single words"
+msgstr "Peyv bi peyv"
+
+msgid "Drag audio or video files here"
+msgstr "Pelên deng an vîdyoyê bikişîne vir"
+
+msgid "The text and the subtitles are saved next to the recording."
+msgstr "Nivîs û jêrnivîs li kêleka tomarê tên tomarkirin."
+
+msgid "Choose files"
+msgstr "Pelan hilbijêre"
+
+msgid "Saved next to the recordings"
+msgstr "Li kêleka tomaran tên tomarkirin"
+
+msgid "Waiting"
+msgstr "Li bendê ye"
+
+msgid "Reading the file…"
+msgstr "Pel tê xwendin…"
+
+msgid "Nobody speaks in this recording"
+msgstr "Di vê tomarê de kes naaxive"
+
+msgid "This format needs the program ffmpeg. Install it and try again."
+msgstr "Ev cure hewceyî bernameya ffmpeg e. Wê saz bike û dîsa biceribîne."
+
+msgid "There is no readable sound in this file"
+msgstr "Di vê pelê de dengekî ku were xwendin tune"
+
+msgid "Copy the text"
+msgstr "Nivîsê kopî bike"
+
+msgid "Show the folder"
+msgstr "Peldankê nîşan bide"
+
+msgid "Stop"
+msgstr "Rawestîne"
+
+msgid "Remove from the list"
+msgstr "Ji lîsteyê rake"
+
+msgid "Delete all"
+msgstr "Hemûyan jê bibe"
+
+msgid "Delete everything?"
+msgstr "Hemû bên jêbirin?"
+
+msgid "Delete"
+msgstr "Jê bibe"
+
+msgid "Keep"
+msgstr "Bihêle"
+
+msgid "Search"
+msgstr "Bigere"
+
+msgid "Star"
+msgstr "Stêrk"
+
+msgid "Only those with a star"
+msgstr "Tenê yên bi stêrk"
+
+msgid "Save as PDF"
+msgstr "Wekî PDF tomar bike"
+
+msgid "Save as a text file"
+msgstr "Wekî pelê nivîsê tomar bike"
+
+msgid "The file could not be saved."
+msgstr "Pel nehat tomarkirin."
+
+msgid "Nothing found"
+msgstr "Tiştek nehat dîtin"
+
+msgid "Nothing dictated yet"
+msgstr "Hê tiştek nehatiye nivîsandin"
+
+msgid "The history is turned off"
+msgstr "Dîrok girtî ye"
+
+msgid "What you dictate is kept here, on this computer only, in case a text gets lost."
+msgstr "Tiştê ku tu bi deng dinivîsî li vir dimîne, tenê li ser vê komputerê, eger nivîsek winda bibe."
+
+msgid "You can turn it on in the settings."
+msgstr "Tu dikarî wê di mîhengan de vekî."
+
+msgid "just now"
+msgstr "niha"
+
+msgid "{0} minute ago"
+msgid_plural "{0} minutes ago"
+msgstr[0] "berî {0} deqeyekê"
+msgstr[1] "berî {0} deqeyan"
+
+msgid "{0} hour ago"
+msgid_plural "{0} hours ago"
+msgstr[0] "berî {0} saetekê"
+msgstr[1] "berî {0} saetan"
+
+msgid "{0} day ago"
+msgid_plural "{0} days ago"
+msgstr[0] "berî {0} rojekê"
+msgstr[1] "berî {0} rojan"
+
+msgid "Remove it? It can be downloaded again at any time."
+msgstr "Were rakirin? Tu dikarî her gav dîsa daxî."
+
+msgid "Installed, works without the internet"
+msgstr "Sazkirî ye, bêyî înternetê dixebite"
+
+msgid "No connection. It goes on by itself as soon as there is one."
+msgstr "Girêdan tune. Dema ku hebe, bixwe didome."
+
+msgid "The file arrived damaged. Try again."
+msgstr "Pel xirabûyî hat. Dîsa biceribîne."
+
+msgid "The download did not get through. What has arrived is kept."
+msgstr "Daxistin temam nebû. Ya ku hatiye tê parastin."
+
+msgid "{} MB, downloaded once"
+msgstr "{} MB, tenê carekê tê daxistin"
+
+msgid "Remove"
+msgstr "Rake"
+
+msgid "The models come from Telegram's open-source project tinyasr. After the download nothing is sent or received."
+msgstr "Model ji projeya çavkaniya vekirî ya Telegramê, tinyasr, tên. Piştî daxistinê tiştek nayê şandin û wergirtin."
+
+msgid "Right Ctrl"
+msgstr "Ctrl ya rastê"
+
+msgid "Language of the app"
+msgstr "Zimanê bernameyê"
+
+msgid "Appearance"
+msgstr "Xuyang"
+
+msgid "Like the desktop"
+msgstr "Wek sîstemê"
+
+msgid "Light"
+msgstr "Ronî"
+
+msgid "Dark"
+msgstr "Tarî"
+
+msgid "Talk key"
+msgstr "Bişkoka axaftinê"
+
+msgid "Your desktop decides about this key. If it did not ask for one, bind the command “jirlee-lab toggle” to a key in its keyboard settings."
+msgstr "Sîstema te li ser vê bişkokê biryar dide. Eger ew nepirse, di mîhengên klavyeyê de fermana “jirlee-lab toggle” bi bişkokekê ve girê bide."
+
+msgid "How to use it"
+msgstr "Awayê bikaranînê"
+
+msgid "Tap or hold"
+msgstr "Lêdan an girtin"
+
+msgid "Only hold"
+msgstr "Tenê girtin"
+
+msgid "Only tap"
+msgstr "Tenê lêdan"
+
+msgid "Tap once to start and once to finish, or hold the key while you speak."
+msgstr "Carekê lê bide ji bo destpêkê û carekê ji bo qedandinê, an jî dema ku tu diaxivî bişkokê bigire."
+
+msgid "It listens only while you hold the key."
+msgstr "Tenê dema ku tu bişkokê digirî guhdarî dike."
+
+msgid "Tap once to start and once to finish."
+msgstr "Carekê lê bide ji bo destpêkê û carekê ji bo qedandinê."
+
+msgid "Write where the cursor is"
+msgstr "Li cihê nîşanderê binivîse"
+
+msgid "Otherwise the text only goes to the clipboard."
+msgstr "Wekî din nivîs tenê diçe panoyê."
+
+msgid "Silence while you speak"
+msgstr "Dema axaftinê bêdengî"
+
+msgid "Mutes the loudspeaker until you have finished, so that music does not get into the text."
+msgstr "Heta ku tu biqedînî dengê hoparlorê qut dike, da ku muzîk tevlî nivîsê nebe."
+
+msgid "Keep a history"
+msgstr "Dîrokê biparêze"
+
+msgid "Only the text, only on this computer."
+msgstr "Tenê nivîs, tenê li ser vê komputerê."
+
+msgid "Start with the computer"
+msgstr "Bi komputerê re dest pê bike"
+
+msgid "It waits in the background until you press the talk key."
+msgstr "Li paş dimîne heta ku tu pêl bişkoka axaftinê bikî."
+
+msgid "My words"
+msgstr "Peyvên min"
+
+msgid "Names that are often misheard, one on each line. To replace a word, write: heard = written"
+msgstr "Navên ku pir caran şaş tên bihîstin, her yek di rêzekê de. Ji bo guhertina peyvekê binivîse: bihîstî = nivîsandî"
+
+msgid "Free software under the GPL 3.0 or later. Recognition: tinyasr by Telegram (Apache 2.0). Not affiliated with Telegram."
+msgstr "Nermalava azad bi lîsansa GPL 3.0 an nûtir. Naskirina deng: tinyasr ya Telegramê (Apache 2.0). Têkiliya wê ya fermî bi Telegramê re tune."
+
+msgid "Quit Jirlee Lab"
+msgstr "Ji Jirlee Lab derkeve"
+
+msgid "No microphone is connected"
+msgstr "Tu mîkrofon ne girêdayî ye"
+
+msgid "The sound system does not answer"
+msgstr "Sîstema deng bersiv nade"
+
+msgid "The microphone cannot be used right now"
+msgstr "Niha mîkrofon nayê bikaranîn"
+
+msgid "The text could not be copied. You find it in Jirlee Lab."
+msgstr "Nivîs nehat kopîkirin. Tu wê di Jirlee Lab de dibînî."
+
+msgid "The language model does not work. Remove it and download it again."
+msgstr "Modela ziman naxebite. Wê rake û dîsa daxe."
+
+msgid "Nothing was heard"
+msgstr "Tiştek nehat bihîstin"
+
+msgid "Copied. Paste it with Ctrl + V"
+msgstr "Hat kopîkirin. Bi Ctrl + V pêve bike"
+
+msgid "One moment…"
+msgstr "Bîskekê…"
+
+msgid "Writing…"
+msgstr "Dinivîse…"
+
+msgid "Speak now"
+msgstr "Niha biaxive"
+
+msgid "Cancel"
+msgstr "Betal bike"
+
+msgid "Dictate"
+msgstr "Bi deng binivîse"
+
+msgid "Open Jirlee Lab"
+msgstr "Jirlee Lab veke"
+
+msgid "Quit"
+msgstr "Derkeve"
+
+msgid "Copied"
+msgstr "Hat kopîkirin"
+
+msgid "The text could not be copied."
+msgstr "Nivîs nehat kopîkirin."
+
+msgid "Deleted"
+msgstr "Hat jêbirin"
+
+msgid "Saved"
+msgstr "Hat tomarkirin"
+
+msgid "Saved. From now on it is written like this."
+msgstr "Hat tomarkirin. Ji niha û pê ve wisa tê nivîsandin."
+
+msgid "Undo"
+msgstr "Vegerîne"
+
+msgid "Change the language"
+msgstr "Zimên biguherîne"
+
+msgid "Correct the text"
+msgstr "Nivîsê rast bike"
+
+msgid "Change a word that was misheard, and Jirlee Lab can learn it."
+msgstr "Peyveke ku şaş hatiye bihîstin biguherîne, Jirlee Lab dikare wê hîn bibe."
+
+msgid "Always write it like this from now on?"
+msgstr "Ji niha û pê ve her tim wisa bê nivîsandin?"
+
+msgid "Save"
+msgstr "Tomar bike"
+
+msgid "No sound comes from “{}”. Is it the right microphone?"
+msgstr "Ji “{}” tu deng nayê. Ma ew mîkrofona rast e?"
+
+msgid "The microphone that is chosen in the sound settings of the desktop."
+msgstr "Mîkrofona ku di mîhengên dengê sîstemê de hatiye hilbijartin."
+
+msgid "You are heard well."
+msgstr "Dengê te baş tê bihîstin."
+
+msgid "Nothing is heard. Choose another microphone in the sound settings of the desktop."
+msgstr "Tiştek nayê bihîstin. Di mîhengên dengê sîstemê de mîkrofoneke din hilbijêre."
+
+msgid "Say something…"
+msgstr "Tiştekî bibêje…"
+
+msgid "Try the microphone"
+msgstr "Mîkrofonê biceribîne"
+
+msgid "Made by Team Jirlee"
+msgstr "Ji aliyê Team Jirlee ve hatiye çêkirin"
+
+msgid "Jirlee Dictionary"
+msgstr "Ferhenga Jirlee"
+
+msgid "Kurdish dictionary and translation"
+msgstr "Ferheng û wergera kurdî"
+
+msgid "Spell check for Hawrami"
+msgstr "Rastnivîs ji bo hewramî"
+
+msgid "It is downloaded once and then works without the internet."
+msgstr "Ew carekê tê daxistin û paşê bêyî înternetê dixebite."
+
+msgid "{} MB, once. Then it works without the internet, and your voice never leaves this computer."
+msgstr "{} MB, tenê carekê. Paşê bêyî înternetê dixebite û dengê te qet ji vê komputerê dernakeve."
+
+msgid "Downloading… {}"
+msgstr "Tê daxistin… {}"
+
+msgid "First, a small download"
+msgstr "Pêşî, daxistineke biçûk"
+
+msgid "Try it with: {}"
+msgstr "Bi vê hevokê biceribîne: {}"

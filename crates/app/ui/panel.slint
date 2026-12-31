@@ -1,0 +1,170 @@
+// The small window that floats over the others while somebody dictates.
+
+import { Theme } from "theme.slint";
+import { Row, Label, Caption, Icon, Knob, Pressable } from "components.slint";
+import { Emblem, Painted } from "emblem.slint";
+import { Names } from "pages/settings.slint";
+
+export enum Stage { preparing, listening, writing, done, copied, nothing, failed }
+
+/// Why a dictation did not work.
+export enum Trouble { no-microphone, no-sound, microphone, model, clipboard }
+
+export component Panel inherits Window {
+    in property <Stage> stage;
+    in property <[float]> levels;
+    in property <float> swing;
+    in property <string> settled;
+    in property <string> open;
+    /// The language that is spoken. Its direction may differ from that of the interface.
+    in property <int> language;
+    /// There is another language to change to.
+    in property <bool> has-others;
+    in property <string> clock;
+    /// The name of the microphone, and that it brings no sound.
+    in property <string> microphone;
+    in-out property <bool> quiet;
+    /// Why it failed.
+    in property <Trouble> trouble;
+    /// There is nobody to blend the corners with what is behind the window.
+    in property <bool> opaque;
+    callback other-language();
+    callback cancel();
+    callback finish();
+
+    /// Room for the shadow.
+    private property <length> around: root.opaque ? 0px : 24px;
+    private property <bool> live: root.stage == Stage.listening || root.stage == Stage.preparing || root.stage == Stage.writing;
+    private property <bool> silent: root.settled == "" && root.open == "";
+    private property <string> reason: root.trouble == Trouble.no-microphone ? @tr("No microphone is connected")
+        : root.trouble == Trouble.no-sound ? @tr("The sound system does not answer")
+        : root.trouble == Trouble.microphone ? @tr("The microphone cannot be used right now")
+        : root.trouble == Trouble.clipboard ? @tr("The text could not be copied. You find it in Jirlee Lab.")
+        : @tr("The language model does not work. Remove it and download it again.");
+    private property <bool> deaf: root.quiet && (root.stage == Stage.listening || root.stage == Stage.nothing);
+    private property <string> message: root.deaf ? @tr("No sound comes from “{}”. Is it the right microphone?", root.microphone)
+        : root.stage == Stage.nothing ? @tr("Nothing was heard")
+        : root.stage == Stage.failed ? root.reason
+        : root.stage == Stage.copied ? @tr("Copied. Paste it with Ctrl + V")
+        : root.stage == Stage.preparing ? @tr("One moment…")
+        : root.stage == Stage.writing ? @tr("Writing…")
+        : @tr("Speak now");
+
+    title: "Jirlee Lab";
+    icon: @image-url("../assets/icon.svg");
+    no-frame: true;
+    always-on-top: true;
+    background: root.opaque ? Theme.card : transparent;
+    width: 520px + 2 * root.around;
+    height: 96px + 2 * root.around;
+
+    Rectangle {
+        width: 520px;
+        height: 96px;
+        background: Theme.raised;
+        border-radius: root.opaque ? 0px : 48px;
+        border-width: 1px;
+        border-color: Theme.edge;
+        drop-shadow-color: Theme.shadow;
+        drop-shadow-offset-y: 6px;
+        drop-shadow-blur: max(0px, root.around - 6px);
+
+        Row {
+            padding-left: 8px;
+            padding-right: 8px;
+            spacing: 12px;
+
+            // the emblem and the result have the same place, so that nothing jumps
+            Rectangle {
+                width: 88px;
+                height: 88px;
+                if root.live: Emblem {
+                    levels: root.levels;
+                    swing: root.swing;
+                    listening: root.stage == Stage.listening;
+                    TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { root.finish(); }
+                    }
+                }
+                if !root.live: Rectangle {
+                    private property <bool> good: root.stage == Stage.done || root.stage == Stage.copied;
+                    private property <float> here;
+                    animate here { duration: Theme.lively; easing: spring(0.5); }
+                    init => { self.here = 1; }
+                    width: 58px * self.here;
+                    height: self.width;
+                    border-radius: self.width / 2;
+                    background: self.good ? Theme.good-tint : Theme.danger-tint;
+                    Icon {
+                        size: 28px;
+                        source: parent.good ? @image-url("../assets/icons/check.svg") : @image-url("../assets/icons/alert.svg");
+                        colorize: parent.good ? Theme.good : Theme.danger;
+                    }
+                }
+            }
+
+            // the newest words stay in sight at the bottom, older ones leave at the top
+            Rectangle {
+                horizontal-stretch: 1;
+                preferred-width: 0px;
+                min-width: 0px;
+                height: 78px;
+                clip: true;
+                if root.silent || (!root.live && root.stage != Stage.done): Label {
+                    width: 100%;
+                    height: 100%;
+                    text: root.message;
+                    wrap: word-wrap;
+                    font-size: Theme.large;
+                    color: root.deaf ? Theme.danger : root.live ? Theme.muted : Theme.text;
+                }
+                if !root.silent && (root.live || root.stage == Stage.done): Text {
+                    y: self.height > parent.height ? parent.height - self.height : (parent.height - self.height) / 2;
+                    width: 100%;
+                    height: self.preferred-height;
+                    font-family: Theme.font;
+                    font-size: Theme.large;
+                    color: Theme.text;
+                    wrap: word-wrap;
+                    horizontal-alignment: Names.rtl(root.language) ? right : left;
+                    text: Theme.lead(Names.rtl(root.language)) + root.settled + (root.settled != "" && root.open != "" ? " " : "") + root.open;
+                }
+            }
+
+            if root.live: VerticalLayout {
+                width: 82px;
+                spacing: 3px;
+                alignment: center;
+                Caption { text: root.clock; horizontal-alignment: center; }
+                // pressing it changes the language in the middle of a sentence; nothing that was said is lost
+                tongue := Pressable {
+                    private property <bool> open: root.has-others && root.stage != Stage.writing;
+                    label: @tr("Change the language");
+                    accessible-role: button;
+                    enabled: self.open;
+                    // it is still worth reading when it cannot be pressed
+                    opacity: 1;
+                    height: 28px;
+                    ring: 14px;
+                    border-radius: 14px;
+                    background: Names.color(root.language).with-alpha(tongue.hovered ? 0.3 : 0.16);
+                    clicked => { root.other-language(); }
+                    Row {
+                        alignment: center;
+                        spacing: 4px;
+                        Caption { text: Names.languages[root.language]; font-weight: 600; color: Theme.text; }
+                        if tongue.open: Icon { size: 12px; source: @image-url("../assets/icons/swap.svg"); colorize: Names.color(root.language); }
+                    }
+                }
+            }
+            if root.live: Knob {
+                rest: 40px;
+                icon: @image-url("../assets/icons/close.svg");
+                label: @tr("Cancel");
+                clicked => { root.cancel(); }
+            }
+            if !root.live: Rectangle { width: 16px; }
+        }
+    }
+}

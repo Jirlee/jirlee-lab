@@ -1,0 +1,20 @@
+// The icon next to the clock.
+
+export component Tray inherits SystemTrayIcon {
+    in property <bool> listening;
+    callback toggle();
+    callback open();
+    callback quit();
+
+    icon: root.listening ? @image-url("../assets/icon-listening.svg") : @image-url("../assets/icon.svg");
+    title: "Jirlee Lab";
+    tooltip: root.listening ? @tr("Listening…") : "Jirlee Lab";
+    clicked => { root.open(); }
+
+    Menu {
+        MenuItem { title: root.listening ? @tr("Finish") : @tr("Dictate"); activated => { root.toggle(); } }
+        MenuItem { title: @tr("Open Jirlee Lab"); activated => { root.open(); } }
+        MenuSeparator { }
+        MenuItem { title: @tr("Quit"); activated => { root.quit(); } }
+    }
+}

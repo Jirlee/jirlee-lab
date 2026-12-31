@@ -1,0 +1,432 @@
+# Central Kurdish (Sorani) translation of the interface of Jirlee Lab.
+msgid ""
+msgstr ""
+"Project-Id-Version: jirlee-lab\n"
+"Language: ckb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Dictation"
+msgstr "نووسین بە دەنگ"
+
+msgid "Recordings"
+msgstr "تۆمارەکان"
+
+msgid "History"
+msgstr "مێژوو"
+
+msgid "Languages"
+msgstr "زمانەکان"
+
+msgid "Settings"
+msgstr "ڕێکخستنەکان"
+
+msgid "This language still needs its model. It is downloaded once and then works without the internet."
+msgstr "ئەم زمانە هێشتا پێویستی بە مۆدێلەکەیەتی. یەک جار دادەبەزێت و دواتر بەبێ ئینتەرنێت کار دەکات."
+
+msgid "Download"
+msgstr "داگرتن"
+
+msgid "No microphone is connected. Plug one in and it will be found by itself."
+msgstr "هیچ مایکرۆفۆنێک نەبەستراوەتەوە. یەکێک ببەستەوە، خۆکارانە دەدۆزرێتەوە."
+
+msgid "The microphone is muted. Turn it on in the sound settings of the desktop."
+msgstr "مایکرۆفۆنەکە بێدەنگ کراوە. لە ڕێکخستنەکانی دەنگی سیستەمدا بیکەرەوە."
+
+msgid "The sound system of this computer does not answer (PipeWire or PulseAudio)."
+msgstr "سیستەمی دەنگی ئەم کۆمپیوتەرە وەڵام ناداتەوە (PipeWire یان PulseAudio)."
+
+msgid "The microphone cannot be used right now."
+msgstr "ئێستا ناتوانرێت مایکرۆفۆنەکە بەکاربهێنرێت."
+
+msgid "Listening…"
+msgstr "گوێ دەگرێت…"
+
+msgid "Speak instead of typing"
+msgstr "لەبری تایپکردن، قسە بکە"
+
+msgid "Hold {} and speak"
+msgstr "‏{} ڕابگرە و قسە بکە"
+
+msgid "Press {} and speak"
+msgstr "‏{} دابگرە و قسە بکە"
+
+msgid "Let go to finish. Esc throws it away."
+msgstr "بۆ کۆتاییهێنان بەری بدە. Esc هەڵیدەوەشێنێتەوە."
+
+msgid "Press it again to finish. Esc throws it away."
+msgstr "بۆ کۆتاییهێنان جارێکی تر دایبگرە. Esc هەڵیدەوەشێنێتەوە."
+
+msgid "Finish"
+msgstr "کۆتایی"
+
+msgid "Start"
+msgstr "دەستپێکردن"
+
+msgid "Copy"
+msgstr "لەبەرگرتنەوە"
+
+msgid "Clear"
+msgstr "سڕینەوە"
+
+msgid "No microphone"
+msgstr "مایکرۆفۆن نییە"
+
+msgid "Your voice never leaves this computer"
+msgstr "دەنگت هەرگیز لەم کۆمپیوتەرە دەرناچێت"
+
+msgid "Choose recordings"
+msgstr "تۆمارەکان هەڵبژێرە"
+
+msgid "Audio and video"
+msgstr "دەنگ و ڤیدیۆ"
+
+msgid "Text"
+msgstr "دەق"
+
+msgid "This desktop has no dialog for files. Drag your recordings into this window instead."
+msgstr "ئەم سیستەمە پەنجەرەی هەڵبژاردنی فایلی نییە. تۆمارەکانت ڕابکێشە ناو ئەم پەنجەرەیە."
+
+msgid "Write"
+msgstr "بنووسە"
+
+msgid "Subtitles"
+msgstr "ژێرنووس"
+
+msgid "Whole lines"
+msgstr "دێڕی تەواو"
+
+msgid "Short lines"
+msgstr "دێڕی کورت"
+
+msgid "Single words"
+msgstr "وشە بە وشە"
+
+msgid "Drag audio or video files here"
+msgstr "فایلی دەنگ یان ڤیدیۆ ڕابکێشە ئێرە"
+
+msgid "The text and the subtitles are saved next to the recording."
+msgstr "دەق و ژێرنووسەکە لە تەنیشت تۆمارەکە پاشەکەوت دەکرێن."
+
+msgid "Choose files"
+msgstr "فایل هەڵبژێرە"
+
+msgid "Saved next to the recordings"
+msgstr "لە تەنیشت تۆمارەکان پاشەکەوت دەکرێن"
+
+msgid "Waiting"
+msgstr "چاوەڕوانە"
+
+msgid "Reading the file…"
+msgstr "فایلەکە دەخوێندرێتەوە…"
+
+msgid "Nobody speaks in this recording"
+msgstr "لەم تۆمارەدا کەس قسە ناکات"
+
+msgid "This format needs the program ffmpeg. Install it and try again."
+msgstr "ئەم جۆرە فایلە پێویستی بە بەرنامەی ffmpeg هەیە. دایبمەزرێنە و دووبارە هەوڵ بدەرەوە."
+
+msgid "There is no readable sound in this file"
+msgstr "لەم فایلەدا دەنگێک نییە کە بخوێندرێتەوە"
+
+msgid "Copy the text"
+msgstr "لەبەرگرتنەوەی دەقەکە"
+
+msgid "Show the folder"
+msgstr "پیشاندانی بوخچەکە"
+
+msgid "Stop"
+msgstr "وەستاندن"
+
+msgid "Remove from the list"
+msgstr "لابردن لە لیستەکە"
+
+msgid "Delete all"
+msgstr "سڕینەوەی هەموو"
+
+msgid "Delete everything?"
+msgstr "هەموویان بسڕدرێنەوە؟"
+
+msgid "Delete"
+msgstr "سڕینەوە"
+
+msgid "Keep"
+msgstr "بیهێڵەوە"
+
+msgid "Search"
+msgstr "گەڕان"
+
+msgid "Star"
+msgstr "ئەستێرە"
+
+msgid "Only those with a star"
+msgstr "تەنها ئەوانەی ئەستێرەیان هەیە"
+
+msgid "Save as PDF"
+msgstr "وەک PDF پاشەکەوت بکە"
+
+msgid "Save as a text file"
+msgstr "وەک فایلی دەق پاشەکەوت بکە"
+
+msgid "The file could not be saved."
+msgstr "فایلەکە پاشەکەوت نەکرا."
+
+msgid "Nothing found"
+msgstr "هیچ نەدۆزرایەوە"
+
+msgid "Nothing dictated yet"
+msgstr "هێشتا هیچ نەنووسراوە"
+
+msgid "The history is turned off"
+msgstr "مێژوو کوژاوەتەوە"
+
+msgid "What you dictate is kept here, on this computer only, in case a text gets lost."
+msgstr "ئەوەی بە دەنگ دەینووسیت لێرە دەمێنێتەوە، تەنها لەم کۆمپیوتەرەدا، ئەگەر دەقێک ون بوو."
+
+msgid "You can turn it on in the settings."
+msgstr "دەتوانیت لە ڕێکخستنەکاندا بیکەیتەوە."
+
+msgid "just now"
+msgstr "هەر ئێستا"
+
+msgid "{0} minute ago"
+msgid_plural "{0} minutes ago"
+msgstr[0] "{0} خولەک لەمەوپێش"
+msgstr[1] "{0} خولەک لەمەوپێش"
+
+msgid "{0} hour ago"
+msgid_plural "{0} hours ago"
+msgstr[0] "{0} کاتژمێر لەمەوپێش"
+msgstr[1] "{0} کاتژمێر لەمەوپێش"
+
+msgid "{0} day ago"
+msgid_plural "{0} days ago"
+msgstr[0] "{0} ڕۆژ لەمەوپێش"
+msgstr[1] "{0} ڕۆژ لەمەوپێش"
+
+msgid "Remove it? It can be downloaded again at any time."
+msgstr "لاببرێت؟ هەر کاتێک بتەوێت دەتوانیت دووبارە دایبگریتەوە."
+
+msgid "Installed, works without the internet"
+msgstr "دامەزراوە، بەبێ ئینتەرنێت کار دەکات"
+
+msgid "No connection. It goes on by itself as soon as there is one."
+msgstr "هێڵ نییە. هەر کە هەبوو، خۆکارانە بەردەوام دەبێت."
+
+msgid "The file arrived damaged. Try again."
+msgstr "فایلەکە بە تێکچوویی گەیشت. دووبارە هەوڵ بدەرەوە."
+
+msgid "The download did not get through. What has arrived is kept."
+msgstr "داگرتنەکە تەواو نەبوو. ئەوەی گەیشتووە دەمێنێتەوە."
+
+msgid "{} MB, downloaded once"
+msgstr "‏{} مێگابایت، تەنها یەک جار دادەبەزێت"
+
+msgid "Remove"
+msgstr "لابردن"
+
+msgid "The models come from Telegram's open-source project tinyasr. After the download nothing is sent or received."
+msgstr "مۆدێلەکان لە پڕۆژەی سەرچاوەکراوەی tinyasrی تێلێگرامەوە دێن. دوای داگرتن هیچ شتێک نانێردرێت و وەرناگیرێت."
+
+msgid "Right Ctrl"
+msgstr "‏Ctrlی ڕاست"
+
+msgid "Language of the app"
+msgstr "زمانی بەرنامەکە"
+
+msgid "Appearance"
+msgstr "ڕووکار"
+
+msgid "Like the desktop"
+msgstr "وەک سیستەم"
+
+msgid "Light"
+msgstr "ڕووناک"
+
+msgid "Dark"
+msgstr "تاریک"
+
+msgid "Talk key"
+msgstr "دوگمەی قسەکردن"
+
+msgid "Your desktop decides about this key. If it did not ask for one, bind the command “jirlee-lab toggle” to a key in its keyboard settings."
+msgstr "سیستەمەکەت بڕیار لەسەر ئەم دوگمەیە دەدات. ئەگەر داوای نەکرد، لە ڕێکخستنەکانی تەختەکلیلدا فەرمانی «jirlee-lab toggle» بە دوگمەیەکەوە ببەستە."
+
+msgid "How to use it"
+msgstr "چۆنیەتی بەکارهێنان"
+
+msgid "Tap or hold"
+msgstr "لێدان یان ڕاگرتن"
+
+msgid "Only hold"
+msgstr "تەنها ڕاگرتن"
+
+msgid "Only tap"
+msgstr "تەنها لێدان"
+
+msgid "Tap once to start and once to finish, or hold the key while you speak."
+msgstr "جارێک لێی بدە بۆ دەستپێکردن و جارێک بۆ کۆتایی، یان کاتێک قسە دەکەیت دوگمەکە ڕابگرە."
+
+msgid "It listens only while you hold the key."
+msgstr "تەنها کاتێک گوێ دەگرێت کە دوگمەکەت ڕاگرتووە."
+
+msgid "Tap once to start and once to finish."
+msgstr "جارێک لێی بدە بۆ دەستپێکردن و جارێک بۆ کۆتایی."
+
+msgid "Write where the cursor is"
+msgstr "لە شوێنی نیشاندەرەکە بنووسە"
+
+msgid "Otherwise the text only goes to the clipboard."
+msgstr "ئەگینا دەقەکە تەنها دەچێتە کلیپبۆرد."
+
+msgid "Silence while you speak"
+msgstr "بێدەنگی لە کاتی قسەکردندا"
+
+msgid "Mutes the loudspeaker until you have finished, so that music does not get into the text."
+msgstr "دەنگی بڵندگۆکە دەبڕێت تا تەواو دەبیت، بۆ ئەوەی مۆسیقا تێکەڵی دەقەکە نەبێت."
+
+msgid "Keep a history"
+msgstr "مێژوو بپارێزە"
+
+msgid "Only the text, only on this computer."
+msgstr "تەنها دەق، تەنها لەم کۆمپیوتەرەدا."
+
+msgid "Start with the computer"
+msgstr "لەگەڵ کۆمپیوتەر دەست پێ بکە"
+
+msgid "It waits in the background until you press the talk key."
+msgstr "لە پاشبنەمادا چاوەڕێ دەکات تا دوگمەی قسەکردن دادەگریت."
+
+msgid "My words"
+msgstr "وشەکانم"
+
+msgid "Names that are often misheard, one on each line. To replace a word, write: heard = written"
+msgstr "ئەو ناوانەی زۆرجار بە هەڵە دەبیسترێن، هەر یەکە لە دێڕێکدا. بۆ گۆڕینی وشەیەک بنووسە: بیستراو = نووسراو"
+
+msgid "Free software under the GPL 3.0 or later. Recognition: tinyasr by Telegram (Apache 2.0). Not affiliated with Telegram."
+msgstr "نەرمەکاڵای ئازاد بە مۆڵەتی GPL 3.0 یان نوێتر. ناسینەوەی دەنگ: tinyasrی تێلێگرام (Apache 2.0). هیچ پەیوەندییەکی فەرمیی بە تێلێگرامەوە نییە."
+
+msgid "Quit Jirlee Lab"
+msgstr "داخستنی Jirlee Lab"
+
+msgid "No microphone is connected"
+msgstr "هیچ مایکرۆفۆنێک نەبەستراوەتەوە"
+
+msgid "The sound system does not answer"
+msgstr "سیستەمی دەنگ وەڵام ناداتەوە"
+
+msgid "The microphone cannot be used right now"
+msgstr "ئێستا ناتوانرێت مایکرۆفۆنەکە بەکاربهێنرێت"
+
+msgid "The text could not be copied. You find it in Jirlee Lab."
+msgstr "دەقەکە لەبەر نەگیرایەوە. لە Jirlee Lab دەیبینیتەوە."
+
+msgid "The language model does not work. Remove it and download it again."
+msgstr "مۆدێلی زمانەکە کار ناکات. لایببە و دووبارە دایبگرە."
+
+msgid "Nothing was heard"
+msgstr "هیچ نەبیسترا"
+
+msgid "Copied. Paste it with Ctrl + V"
+msgstr "لەبەر گیرایەوە. بە Ctrl + V دایبنێ"
+
+msgid "One moment…"
+msgstr "چرکەیەک…"
+
+msgid "Writing…"
+msgstr "دەنووسێت…"
+
+msgid "Speak now"
+msgstr "ئێستا قسە بکە"
+
+msgid "Cancel"
+msgstr "هەڵوەشاندنەوە"
+
+msgid "Dictate"
+msgstr "بە دەنگ بنووسە"
+
+msgid "Open Jirlee Lab"
+msgstr "کردنەوەی Jirlee Lab"
+
+msgid "Quit"
+msgstr "داخستن"
+
+msgid "Copied"
+msgstr "لەبەر گیرایەوە"
+
+msgid "The text could not be copied."
+msgstr "دەقەکە لەبەر نەگیرایەوە."
+
+msgid "Deleted"
+msgstr "سڕایەوە"
+
+msgid "Saved"
+msgstr "پاشەکەوت کرا"
+
+msgid "Saved. From now on it is written like this."
+msgstr "پاشەکەوت کرا. لەمەودوا بەم شێوەیە دەنووسرێت."
+
+msgid "Undo"
+msgstr "گەڕاندنەوە"
+
+msgid "Change the language"
+msgstr "گۆڕینی زمان"
+
+msgid "Correct the text"
+msgstr "دەقەکە ڕاست بکەوە"
+
+msgid "Change a word that was misheard, and Jirlee Lab can learn it."
+msgstr "وشەیەک کە بە هەڵە بیستراوە بیگۆڕە، Jirlee Lab دەتوانێت فێری ببێت."
+
+msgid "Always write it like this from now on?"
+msgstr "لەمەودوا هەمیشە بەم شێوەیە بنووسرێت؟"
+
+msgid "Save"
+msgstr "پاشەکەوتکردن"
+
+msgid "No sound comes from “{}”. Is it the right microphone?"
+msgstr "هیچ دەنگێک لە «{}» نایەت. ئایا مایکرۆفۆنە دروستەکەیە؟"
+
+msgid "The microphone that is chosen in the sound settings of the desktop."
+msgstr "ئەو مایکرۆفۆنەی لە ڕێکخستنەکانی دەنگی سیستەمدا هەڵبژێردراوە."
+
+msgid "You are heard well."
+msgstr "دەنگت بە باشی دەبیسترێت."
+
+msgid "Nothing is heard. Choose another microphone in the sound settings of the desktop."
+msgstr "هیچ نابیسترێت. لە ڕێکخستنەکانی دەنگی سیستەمدا مایکرۆفۆنێکی تر هەڵبژێرە."
+
+msgid "Say something…"
+msgstr "شتێک بڵێ…"
+
+msgid "Try the microphone"
+msgstr "مایکرۆفۆنەکە تاقی بکەرەوە"
+
+msgid "Made by Team Jirlee"
+msgstr "دروستکراوی Team Jirlee"
+
+msgid "Jirlee Dictionary"
+msgstr "فەرهەنگی Jirlee"
+
+msgid "Kurdish dictionary and translation"
+msgstr "فەرهەنگ و وەرگێڕانی کوردی"
+
+msgid "Spell check for Hawrami"
+msgstr "پشکنینی ڕێنووس بۆ هەورامی"
+
+msgid "It is downloaded once and then works without the internet."
+msgstr "یەک جار دادەبەزێت و دواتر بەبێ ئینتەرنێت کار دەکات."
+
+msgid "{} MB, once. Then it works without the internet, and your voice never leaves this computer."
+msgstr "‏{} مێگابایت، تەنها یەک جار. دواتر بەبێ ئینتەرنێت کار دەکات و دەنگت هەرگیز لەم کۆمپیوتەرە دەرناچێت."
+
+msgid "Downloading… {}"
+msgstr "دادەبەزێت… {}"
+
+msgid "First, a small download"
+msgstr "سەرەتا داگرتنێکی بچووک"
+
+msgid "Try it with: {}"
+msgstr "بەم ڕستەیە تاقی بکەرەوە: {}"

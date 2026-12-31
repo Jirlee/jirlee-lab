@@ -1,0 +1,65 @@
+// The first thing somebody sees: which language it should be. Every language speaks for itself here.
+
+import { Theme } from "theme.slint";
+import { Pressable, Label, Hint } from "components.slint";
+import { Emblem } from "emblem.slint";
+import { Names } from "pages/settings.slint";
+import { Jirlee } from "jirlee.slint";
+
+export component Welcome inherits Rectangle {
+    callback chosen(language: int);
+    private property <[string]> invitations: ["قسە بکە، با بنووسرێت.", "Biaxive, bila bê nivîsandin.", "Speak, and it is written."];
+
+    background: Theme.window;
+    // nothing below can be pressed
+    TouchArea { }
+
+    VerticalLayout {
+        alignment: center;
+        spacing: 14px;
+        HorizontalLayout {
+            alignment: center;
+            Emblem { width: 230px; height: 230px; }
+        }
+        Label { text: "Jirlee Lab"; font-size: 32px; font-weight: 700; horizontal-alignment: center; }
+        Rectangle { height: 10px; }
+        HorizontalLayout {
+            alignment: center;
+            spacing: 16px;
+            for name[index] in Names.languages: card := Pressable {
+                label: name;
+                accessible-role: button;
+                width: 226px;
+                height: 116px;
+                ring: Theme.radius;
+                border-radius: Theme.radius;
+                border-width: 1px;
+                border-color: card.hovered ? Theme.accent : Theme.edge;
+                background: Theme.raised;
+                drop-shadow-color: card.hovered ? Theme.glow : Theme.shadow;
+                drop-shadow-offset-y: 6px;
+                drop-shadow-blur: 20px;
+                clicked => { root.chosen(index); }
+                VerticalLayout {
+                    padding: 14px;
+                    spacing: 8px;
+                    alignment: center;
+                    Label { text: name; font-size: 21px; font-weight: 700; horizontal-alignment: center; }
+                    Hint { text: root.invitations[index]; horizontal-alignment: center; }
+                }
+            }
+        }
+    }
+
+    maker := Pressable {
+        label: "Team Jirlee, jirlee.com";
+        accessible-role: button;
+        width: 220px;
+        height: 34px;
+        x: (root.width - self.width) / 2;
+        y: root.height - self.height - 18px;
+        ring: 17px;
+        clicked => { Jirlee.visit(Jirlee.site); }
+        Label { text: "Team Jirlee · jirlee.com"; horizontal-alignment: center; color: maker.hovered ? Theme.accent : Theme.muted; }
+    }
+}

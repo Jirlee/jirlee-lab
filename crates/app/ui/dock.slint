@@ -1,0 +1,77 @@
+// The buttons in the corner, which lead to everything but the first page.
+
+import { Theme } from "theme.slint";
+import { Knob, Label } from "components.slint";
+
+export enum Page { dictation, files, history, languages, settings }
+
+struct Place {
+    page: Page,
+    name: string,
+    icon: image,
+    ink: color,
+}
+
+export component Dock inherits Rectangle {
+    in-out property <Page> page;
+    /// The size of one place; the buttons themselves are smaller.
+    out property <length> place: 60px;
+    /// The buttons have flown in.
+    private property <bool> here;
+    /// Where the mouse is.
+    private property <int> under: -1;
+    private property <[Place]> places: [
+        { page: Page.files, name: @tr("Recordings"), icon: @image-url("../assets/icons/files.svg"), ink: Theme.blue },
+        { page: Page.history, name: @tr("History"), icon: @image-url("../assets/icons/history.svg"), ink: Theme.violet },
+        { page: Page.languages, name: @tr("Languages"), icon: @image-url("../assets/icons/languages.svg"), ink: Theme.teal },
+        { page: Page.settings, name: @tr("Settings"), icon: @image-url("../assets/icons/settings.svg"), ink: Theme.pink },
+    ];
+
+    width: root.place;
+    // the first place belongs to the emblem as soon as it leaves the middle
+    height: root.place * (root.places.length + 1);
+    init => { root.here = true; }
+
+    for place[index] in root.places: Rectangle {
+        private property <float> pulled: root.here ? 0 : 1;
+        private property <float> down: index + (root.page == Page.dictation ? 0 : 1);
+        animate pulled { delay: 150ms + index * 80ms; duration: 700ms; easing: spring(0.35); }
+        animate down { delay: index * 25ms; duration: Theme.lively; easing: spring(0.25); }
+        x: (Theme.rtl ? 1 : -1) * self.pulled * 110px;
+        y: self.down * root.place;
+        width: root.place;
+        height: root.place;
+
+        knob := Knob {
+            label: place.name;
+            accessible-role: tab;
+            accessible-item-selected: self.current;
+            icon: place.icon;
+            ink: place.ink;
+            current: place.page == root.page;
+            near: root.under >= 0 && abs(root.under - index) == 1;
+            changed hovered => { root.under = self.hovered ? index : root.under == index ? -1 : root.under; }
+            // pressing it again leads back
+            clicked => { root.page = self.current ? Page.dictation : place.page; }
+        }
+        Rectangle {
+            // the open page has its name above it already
+            private property <float> shown: knob.hovered && !knob.current ? 1 : 0;
+            private property <length> gap: 2px + self.shown * 10px;
+            animate shown { duration: 180ms; easing: ease-out; }
+            visible: self.shown > 0;
+            opacity: self.shown;
+            x: Theme.rtl ? -self.width - self.gap : root.place + self.gap;
+            width: name.preferred-width + 28px;
+            height: 34px;
+            border-radius: 17px;
+            background: Theme.raised;
+            border-width: 1px;
+            border-color: Theme.edge;
+            drop-shadow-color: Theme.shadow;
+            drop-shadow-offset-y: 4px;
+            drop-shadow-blur: 12px;
+            name := Label { text: place.name; font-weight: 600; horizontal-alignment: center; }
+        }
+    }
+}

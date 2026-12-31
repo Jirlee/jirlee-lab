@@ -1,0 +1,192 @@
+import { Theme } from "../theme.slint";
+import { Row, Label, Caption, Hint, Heading, Icon, Card, Choice, Chip, Button, IconButton, Look, Notice, Progress, Scroll } from "../components.slint";
+import { Names } from "settings.slint";
+
+export enum FileStage { waiting, reading, working, done, silent, needs-ffmpeg, unreadable, failed }
+
+export struct Recording {
+    name: string,
+    stage: FileStage,
+    /// From 0 to 1.
+    done: float,
+    percent: string,
+    /// The files that were written, or what went wrong.
+    detail: string,
+    /// There is a text, even if it could not be written into files.
+    copyable: bool,
+}
+
+export global Files {
+    in property <[Recording]> recordings;
+    in-out property <int> speech;
+    /// How much a subtitle shows at a time.
+    in-out property <int> style;
+    in-out property <[bool]> formats;
+    in property <bool> ready: true;
+    in property <bool> dragging;
+    in property <bool> no-dialog;
+    out property <string> dialog-title: @tr("Choose recordings");
+    out property <string> dialog-kind: @tr("Audio and video");
+    callback choose();
+    callback set-speech(language: int);
+    callback get-model();
+    callback set-format(index: int, on: bool);
+    callback copy(index: int);
+    callback show(index: int);
+    callback remove(index: int);
+}
+
+export component FilesPage inherits VerticalLayout {
+    private property <[string]> kinds: [@tr("Text"), "PDF", "SRT", "VTT", "LRC", "JSON"];
+    padding: 24px;
+    spacing: 16px;
+
+    Row {
+        Heading { horizontal-stretch: 1; text: @tr("Recordings"); }
+        Choice {
+            options: Names.languages;
+            chosen <=> Files.speech;
+            picked(index) => { Files.set-speech(index); }
+        }
+    }
+
+    if !Files.ready: Notice {
+        serious: false;
+        text: @tr("This language still needs its model. It is downloaded once and then works without the internet.");
+        action: @tr("Download");
+        acted => { Files.get-model(); }
+    }
+    if Files.no-dialog: Notice {
+        text: @tr("This desktop has no dialog for files. Drag your recordings into this window instead.");
+    }
+
+    Card {
+        VerticalLayout {
+            padding: 16px;
+            spacing: 12px;
+            Row {
+                alignment: start;
+                Label { text: @tr("Write"); font-weight: 600; min-width: 84px; }
+                for kind[index] in root.kinds: Chip {
+                    label: kind;
+                    on: Files.formats[index];
+                    changed(on) => { Files.set-format(index, on); }
+                }
+            }
+            Row {
+                alignment: start;
+                Label { text: @tr("Subtitles"); font-weight: 600; min-width: 84px; }
+                Choice { options: [@tr("Whole lines"), @tr("Short lines"), @tr("Single words")]; chosen <=> Files.style; }
+            }
+        }
+    }
+
+    Card {
+        vertical-stretch: 1;
+        border-color: Files.dragging ? Theme.accent : Theme.line;
+        border-width: Files.dragging ? 2px : 1px;
+        background: Files.dragging ? Theme.tint : Theme.card;
+
+        if Files.recordings.length == 0: VerticalLayout {
+            alignment: center;
+            spacing: 10px;
+            padding: 24px;
+            HorizontalLayout { alignment: center; Icon { source: @image-url("../../assets/icons/files.svg"); size: 44px; } }
+            Label { text: @tr("Drag audio or video files here"); font-size: Theme.large; font-weight: 600; horizontal-alignment: center; }
+            Hint { text: @tr("The text and the subtitles are saved next to the recording."); horizontal-alignment: center; }
+            HorizontalLayout {
+                alignment: center;
+                padding-top: 8px;
+                Button {
+                    look: Look.primary;
+                    icon: @image-url("../../assets/icons/add.svg");
+                    text: @tr("Choose files");
+                    enabled: Files.ready;
+                    clicked => { Files.choose(); }
+                }
+            }
+        }
+
+        if Files.recordings.length > 0: VerticalLayout {
+            padding: 8px;
+            Row {
+                padding: 6px;
+                padding-left: 10px;
+                padding-right: 10px;
+                Caption { horizontal-stretch: 1; text: @tr("Saved next to the recordings"); }
+                Button {
+                    icon: @image-url("../../assets/icons/add.svg");
+                    text: @tr("Choose files");
+                    enabled: Files.ready;
+                    clicked => { Files.choose(); }
+                }
+            }
+            Scroll {
+                vertical-stretch: 1;
+                content-height: list.preferred-height;
+                list := VerticalLayout {
+                    alignment: start;
+                    for recording[index] in Files.recordings: row := GridLayout {
+                        private property <bool> busy: recording.stage == FileStage.working || recording.stage == FileStage.reading;
+                        private property <bool> bad: recording.stage == FileStage.silent || recording.stage == FileStage.needs-ffmpeg || recording.stage == FileStage.unreadable || recording.stage == FileStage.failed;
+                        padding: 10px;
+                        spacing-horizontal: 12px;
+                        VerticalLayout {
+                            col: Theme.column(0, 3);
+                            row: 0;
+                            alignment: center;
+                            Icon {
+                                size: 22px;
+                                source: recording.stage == FileStage.done ? @image-url("../../assets/icons/check.svg")
+                                    : row.bad ? @image-url("../../assets/icons/alert.svg") : @image-url("../../assets/icons/files.svg");
+                                colorize: recording.stage == FileStage.done ? Theme.good : row.bad ? Theme.danger : Theme.muted;
+                            }
+                        }
+                        VerticalLayout {
+                            col: Theme.column(1, 3);
+                            row: 0;
+                            horizontal-stretch: 1;
+                            spacing: 5px;
+                            alignment: center;
+                            Label { text: recording.name; overflow: elide; font-weight: 600; }
+                            if recording.stage == FileStage.working: Progress { done: recording.done; }
+                            if recording.stage != FileStage.working: Hint {
+                                text: recording.stage == FileStage.waiting ? @tr("Waiting")
+                                    : recording.stage == FileStage.reading ? @tr("Reading the file…")
+                                    : recording.stage == FileStage.done ? recording.detail
+                                    : recording.stage == FileStage.silent ? @tr("Nobody speaks in this recording")
+                                    : recording.stage == FileStage.needs-ffmpeg ? @tr("This format needs the program ffmpeg. Install it and try again.")
+                                    : recording.stage == FileStage.unreadable ? @tr("There is no readable sound in this file")
+                                    : recording.detail;
+                            }
+                        }
+                        VerticalLayout {
+                            col: Theme.column(2, 3);
+                            row: 0;
+                            alignment: center;
+                            Row {
+                                spacing: 4px;
+                                if recording.stage == FileStage.working: Caption { text: recording.percent; min-width: 40px; horizontal-alignment: center; }
+                                if recording.copyable: IconButton {
+                                    icon: @image-url("../../assets/icons/copy.svg");
+                                    label: @tr("Copy the text");
+                                    clicked => { Files.copy(index); }
+                                }
+                                if recording.stage == FileStage.done: IconButton {
+                                    icon: @image-url("../../assets/icons/folder.svg");
+                                    label: @tr("Show the folder");
+                                    clicked => { Files.show(index); }
+                                }
+                                IconButton {
+                                    icon: @image-url("../../assets/icons/close.svg");
+                                    label: row.busy ? @tr("Stop") : @tr("Remove from the list");
+                                    clicked => { Files.remove(index); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

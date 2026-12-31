@@ -1,0 +1,74 @@
+// Colours, sizes and directions. Nothing else in the interface names a colour.
+
+import "../../core/assets/fonts/Vazirmatn.ttf";
+import { Palette } from "std-widgets.slint";
+
+export enum Appearance { system, light, dark }
+
+export global Theme {
+    in property <Appearance> appearance;
+    /// Written from right to left.
+    in property <bool> rtl;
+
+    out property <bool> dark: appearance == Appearance.dark || (appearance == Appearance.system && Palette.color-scheme == ColorScheme.dark);
+
+    out property <color> window: dark ? #0b0e12 : #f4f7f9;
+    out property <color> card: dark ? #141920 : #ffffff;
+    out property <color> field: dark ? #0f1318 : #f8fafc;
+    out property <color> hover: dark ? #1d242d : #ecf1f6;
+    out property <color> press: dark ? #29323e : #dfe6ee;
+    out property <color> line: dark ? #252d37 : #dbe2ea;
+    out property <color> text: dark ? #f1f4f8 : #12181f;
+    out property <color> muted: dark ? #98a4b1 : #4b5763;
+
+    // Jirlee's own colours lead: they mark what can be pressed and what has been chosen
+    out property <color> accent: dark ? #78a2ff : #2f64e0;
+    out property <color> on-accent: #ffffff;
+    out property <color> tint: dark ? #14233f : #e6eefd;
+    out property <color> glow: dark ? #2f64e073 : #2f64e03d;
+    out property <color> foot: #083a33;
+
+    // red belongs to the microphone: it says that somebody is being heard
+    out property <color> live: dark ? #ff4d61 : #c4122d;
+    out property <color> live-glow: dark ? #ff2a4252 : #c4122d2e;
+
+    // each page and each language is known by one of these
+    out property <color> teal: dark ? #35c9b1 : #0d9280;
+    out property <color> blue: dark ? #63a9f7 : #257de0;
+    out property <color> violet: dark ? #a590ff : #6a4ce2;
+    out property <color> pink: dark ? #ff8bb8 : #dd4f8a;
+    out property <color> amber: dark ? #f5ab3d : #d07c00;
+
+    // teal says that something is done, orange that it is not
+    out property <color> good: dark ? #35c9b1 : #0a7566;
+    out property <color> good-tint: dark ? #083a33 : #dcf3ef;
+    out property <color> danger: dark ? #ffb454 : #9a4a00;
+    out property <color> danger-tint: dark ? #38270f : #fdf0dc;
+
+    // what stands out from the window: lit from above, with a bright edge and a shadow below
+    out property <brush> raised: dark ? @linear-gradient(180deg, #2c3541 0%, #161b22 100%) : @linear-gradient(180deg, #ffffff 0%, #e8eef4 100%);
+    out property <brush> raised-accent: @linear-gradient(118deg, #0b87ad 0%, #2f64e0 50%, #7442d6 100%);
+    out property <brush> edge: dark ? @linear-gradient(180deg, #4c5968 0%, #222a34 100%) : @linear-gradient(180deg, #ffffff 0%, #d0dae4 100%);
+    out property <color> shadow: dark ? #000000b0 : #14304a2e;
+
+    out property <string> font: "Vazirmatn";
+    out property <length> small: 12.5px;
+    out property <length> body: 14px;
+    out property <length> large: 17px;
+    out property <length> title: 24px;
+
+    out property <length> radius: 16px;
+    out property <length> control: 38px;
+    out property <duration> quick: 120ms;
+    /// For what moves instead of only changing its colour.
+    out property <duration> lively: 420ms;
+
+    /// The column of a grid that comes at this place in the direction of reading.
+    public pure function column(place: int, columns: int) -> int { rtl ? columns - 1 - place : place }
+
+    /// What goes in front of a dictated text. A line takes its direction from its first letter, so one that is
+    /// written from right to left and begins with a foreign name needs this invisible mark.
+    public pure function lead(right-to-left: bool) -> string { right-to-left ? "\u{200F}" : "" }
+
+    out property <TextHorizontalAlignment> start: rtl ? TextHorizontalAlignment.right : TextHorizontalAlignment.left;
+}

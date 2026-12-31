@@ -1,0 +1,28 @@
+[package]
+name = "jirlee-lab"
+description = "Voice typing in Kurdish, on your own computer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[dependencies]
+jirlee-core.workspace = true
+jirlee-platform.workspace = true
+slint.workspace = true
+
+[build-dependencies]
+slint-build.workspace = true
+
+# as in the workspace, except that the code Slint generates may allow itself what it needs
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "warn"

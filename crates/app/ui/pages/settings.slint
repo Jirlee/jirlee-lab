@@ -1,0 +1,206 @@
+import { Theme } from "../theme.slint";
+import { Row, Label, Hint, Heading, Card, Choice, Switch, Setting, Line, Scroll, TextBox, Button } from "../components.slint";
+import { JirleeFoot } from "../jirlee.slint";
+
+/// What a trial of the microphone has shown.
+export enum Hearing { waiting, good, nothing }
+
+/// The languages in the order the program knows them, each called by its own name.
+export global Names {
+    out property <[string]> languages: ["سۆرانی", "Kurmancî", "English"];
+    public pure function rtl(language: int) -> bool { language == 0 }
+    /// Each language is known by a colour as well.
+    public pure function color(language: int) -> color { language == 0 ? Theme.teal : language == 1 ? Theme.blue : Theme.violet }
+}
+
+export global Settings {
+    in-out property <int> interface;
+    in-out property <int> appearance;
+    /// The names of the keys that can be the talk key.
+    out property <[string]> keys: [@tr("Right Ctrl"), "Menu", "Pause", "Scroll Lock", "F8", "F9"];
+    in-out property <int> key;
+    in-out property <int> mode;
+    in-out property <bool> paste;
+    in-out property <bool> hush;
+    in-out property <bool> autostart;
+    in-out property <bool> history;
+    in-out property <string> words;
+    /// The desktop decides about the talk key: Wayland.
+    in property <bool> desktop-keys;
+    /// What the desktop calls the microphone it uses.
+    in property <string> microphone;
+    in property <string> version;
+    /// The microphone is being tried. From 0 to 1: how loud it is.
+    in property <bool> trying;
+    in property <float> level;
+    in property <Hearing> hearing;
+    callback try-microphone();
+    /// The page is not shown any more.
+    callback left();
+    callback changed();
+    callback set-autostart(on: bool);
+    callback words-edited(text: string);
+    callback quit();
+}
+
+/// How loud it is, as a row of small lights.
+component Meter inherits Rectangle {
+    in property <float> level;
+    in property <bool> good;
+    width: 20 * 7px;
+    height: 24px;
+    for i in 20: Rectangle {
+        x: (Theme.rtl ? 19 - i : i) * 7px;
+        width: 4px;
+        height: 8px + abs(sin(i * 47deg)) * 14px;
+        border-radius: 2px;
+        background: i < root.level * 20 ? (root.good ? Theme.good : Theme.accent) : Theme.press;
+    }
+}
+
+export component SettingsPage inherits VerticalLayout {
+    padding: 24px;
+    spacing: 16px;
+
+    Row { height: Theme.control; Heading { horizontal-stretch: 1; text: @tr("Settings"); } }
+
+    Scroll {
+        vertical-stretch: 1;
+        content-height: all.preferred-height;
+        all := VerticalLayout {
+            alignment: start;
+            spacing: 16px;
+            // room for the bar
+            padding-left: Theme.rtl ? 14px : 0px;
+            padding-right: Theme.rtl ? 0px : 14px;
+
+            Card {
+                VerticalLayout {
+                    padding-left: 20px;
+                    padding-right: 20px;
+                    Setting {
+                        title: @tr("Language of the app");
+                        Choice { options: Names.languages; chosen <=> Settings.interface; picked => { Settings.changed(); } }
+                    }
+                    Line { }
+                    Setting {
+                        title: @tr("Appearance");
+                        Choice { options: [@tr("Like the desktop"), @tr("Light"), @tr("Dark")]; chosen <=> Settings.appearance; picked => { Settings.changed(); } }
+                    }
+                }
+            }
+
+            Card {
+                VerticalLayout {
+                    padding-left: 20px;
+                    padding-right: 20px;
+                    if Settings.desktop-keys: Setting {
+                        title: @tr("Talk key");
+                        hint: @tr("Your desktop decides about this key. If it did not ask for one, bind the command “jirlee-lab toggle” to a key in its keyboard settings.");
+                    }
+                    if !Settings.desktop-keys: VerticalLayout {
+                        padding-top: 12px;
+                        padding-bottom: 12px;
+                        spacing: 10px;
+                        Label { text: @tr("Talk key"); font-weight: 600; }
+                        Row {
+                            alignment: start;
+                            Choice { options: Settings.keys; chosen <=> Settings.key; picked => { Settings.changed(); } }
+                        }
+                    }
+                    Line { }
+                    VerticalLayout {
+                        padding-top: 12px;
+                        padding-bottom: 12px;
+                        spacing: 10px;
+                        Label { text: @tr("How to use it"); font-weight: 600; }
+                        Row {
+                            alignment: start;
+                            Choice { options: [@tr("Tap or hold"), @tr("Only hold"), @tr("Only tap")]; chosen <=> Settings.mode; picked => { Settings.changed(); } }
+                        }
+                        Hint {
+                            text: Settings.mode == 0 ? @tr("Tap once to start and once to finish, or hold the key while you speak.")
+                                : Settings.mode == 1 ? @tr("It listens only while you hold the key.")
+                                : @tr("Tap once to start and once to finish.");
+                        }
+                    }
+                    Line { }
+                    Setting {
+                        title: Settings.microphone != "" ? Settings.microphone : @tr("No microphone");
+                        hint: !Settings.trying ? @tr("The microphone that is chosen in the sound settings of the desktop.")
+                            : Settings.hearing == Hearing.good ? @tr("You are heard well.")
+                            : Settings.hearing == Hearing.nothing ? @tr("Nothing is heard. Choose another microphone in the sound settings of the desktop.")
+                            : @tr("Say something…");
+                        Row {
+                            alignment: end;
+                            if Settings.trying: Meter { level: Settings.level; good: Settings.hearing == Hearing.good; }
+                            Button {
+                                enabled: Settings.microphone != "";
+                                text: Settings.trying ? @tr("Stop") : @tr("Try the microphone");
+                                clicked => { Settings.try-microphone(); }
+                            }
+                        }
+                    }
+                    Line { }
+                    Setting {
+                        title: @tr("Write where the cursor is");
+                        hint: @tr("Otherwise the text only goes to the clipboard.");
+                        Switch { label: parent.title; on <=> Settings.paste; changed => { Settings.changed(); } }
+                    }
+                    Line { }
+                    Setting {
+                        title: @tr("Silence while you speak");
+                        hint: @tr("Mutes the loudspeaker until you have finished, so that music does not get into the text.");
+                        Switch { label: parent.title; on <=> Settings.hush; changed => { Settings.changed(); } }
+                    }
+                    Line { }
+                    Setting {
+                        title: @tr("Keep a history");
+                        hint: @tr("Only the text, only on this computer.");
+                        Switch { label: parent.title; on <=> Settings.history; changed => { Settings.changed(); } }
+                    }
+                    Line { }
+                    Setting {
+                        title: @tr("Start with the computer");
+                        hint: @tr("It waits in the background until you press the talk key.");
+                        Switch { label: parent.title; on <=> Settings.autostart; changed(on) => { Settings.set-autostart(on); } }
+                    }
+                }
+            }
+
+            Card {
+                VerticalLayout {
+                    padding: 20px;
+                    padding-top: 14px;
+                    spacing: 8px;
+                    Label { text: @tr("My words"); font-weight: 600; }
+                    Hint { text: @tr("Names that are often misheard, one on each line. To replace a word, write: heard = written"); }
+                    TextBox {
+                        height: 130px;
+                        placeholder: "Jirlee\nگیت هەب = GitHub";
+                        text <=> Settings.words;
+                        edited(text) => { Settings.words-edited(text); }
+                    }
+                }
+            }
+
+            Card {
+                VerticalLayout {
+                    padding: 20px;
+                    padding-top: 14px;
+                    spacing: 8px;
+                    Label { text: "Jirlee Lab " + Settings.version; font-weight: 600; }
+                    Label { text: @tr("Your voice never leaves this computer"); }
+                    Hint { text: @tr("Free software under the GPL 3.0 or later. Recognition: tinyasr by Telegram (Apache 2.0). Not affiliated with Telegram."); }
+                    Row {
+                        alignment: start;
+                        padding-top: 4px;
+                        Button { text: @tr("Quit Jirlee Lab"); clicked => { Settings.quit(); } }
+                    }
+                }
+            }
+
+            JirleeFoot { }
+        }
+    }
+}

@@ -1,0 +1,52 @@
+// The microphone in the middle of everything, and the rings of sound behind it.
+
+import { Theme } from "theme.slint";
+
+/// Pictures that are painted once instead of in every frame.
+export global Painted {
+    /// The microphone, as many pixels wide and high, turned by so many degrees. It is red while it is live.
+    pure callback microphone(pixels: int, tilt: int, live: bool) -> image;
+    /// A ring of which so many per cent are filled, on a track of this colour.
+    pure callback ring(pixels: int, done: int, track: color) -> image;
+    /// Light that is strongest in the middle, as many pixels wide and high.
+    pure callback light(color: color, pixels: int) -> image;
+}
+
+export component Emblem inherits Rectangle {
+    /// How loud it was, from 0 to 1: now at the first place, longer ago at the later ones.
+    in property <[float]> levels;
+    in property <bool> listening;
+    /// How far the voice swings it, from -1 to 1.
+    in property <float> swing;
+    /// How far it leans by itself, in degrees.
+    in property <float> lean;
+    /// The size it is painted for. While it grows or shrinks this one should stay the same.
+    in property <length> painted-size: self.width;
+    /// How far it has been lifted off the window.
+    in property <length> lift;
+
+    private property <int> pixels: round(root.painted-size * 0.75 / 1phx);
+
+    // Each ring shows an older moment than the one inside it, so the sound runs outwards. It is moved by the
+    // sound itself, 25 times a second: an animation would paint everything here more than twice as often.
+    // In silence there is nothing behind the microphone.
+    for moment[i] in [4, 2, 0]: Rectangle {
+        private property <float> loud: root.listening && moment < root.levels.length ? min(1, root.levels[moment] * 1.6) : 0;
+        visible: self.loud > 0.02;
+        width: root.width * (0.6 + (0.4 - i * 0.12) * self.loud);
+        height: self.width;
+        border-radius: self.width / 2;
+        border-width: max(1.5px, root.width * 0.008);
+        border-color: Theme.live.with-alpha((0.25 + i * 0.2) * min(1, self.loud * 3));
+        background: Theme.live.with-alpha(0.06 * min(1, self.loud * 3));
+    }
+    // it trembles with the voice, and swings
+    Image {
+        private property <float> swing: root.listening ? root.swing : 0;
+        x: (root.width - self.width) / 2 + root.width * 0.012 * self.swing;
+        y: (root.height - self.height) / 2 - root.lift - root.width * 0.02 * abs(self.swing);
+        width: root.width * 0.75;
+        height: self.width;
+        source: Painted.microphone(root.pixels, clamp(round(root.lean + 9 * self.swing), -12, 12), root.listening);
+    }
+}

@@ -1,0 +1,252 @@
+import { Theme } from "../theme.slint";
+import { Button, Label, Hint, Knob, Look, Notice, Pressable, Row, TextBox } from "../components.slint";
+import { Painted } from "../emblem.slint";
+import { Settings, Names } from "settings.slint";
+import { Model, ModelStage } from "languages.slint";
+import { Paper, Saving } from "../saving.slint";
+
+export enum Microphone { looking, ready, muted, missing, no-server, refused }
+
+export global Dictation {
+    in-out property <int> speech;
+    /// The model of the chosen language is installed.
+    in property <bool> ready: true;
+    /// That model, while it is on its way.
+    in property <Model> model;
+    /// Nothing has ever been dictated.
+    in property <bool> first;
+    in property <Microphone> microphone;
+    in property <bool> listening;
+    in property <[float]> levels;
+    in property <float> swing;
+    in-out property <string> practice;
+    callback choose(language: int);
+    callback toggle();
+    callback copy(text: string);
+    callback save(paper: Paper);
+    callback clear();
+    callback get-model();
+    callback stop-model();
+}
+
+/// The languages as plain words, with a line that runs to the chosen one.
+component Speech inherits Rectangle {
+    private property <length> one: 104px;
+    width: root.one * Names.languages.length;
+    height: 44px;
+    accessible-role: tab-list;
+    for name[index] in Names.languages: Pressable {
+        private property <bool> current: index == Dictation.speech;
+        label: name;
+        accessible-role: tab;
+        accessible-item-selected: self.current;
+        x: Theme.column(index, Names.languages.length) * root.one;
+        width: root.one;
+        height: 36px;
+        clicked => { Dictation.choose(index); }
+        Label {
+            text: name;
+            font-size: Theme.body + 1px;
+            font-weight: parent.current ? 700 : 500;
+            horizontal-alignment: center;
+            color: parent.current ? Names.color(index) : parent.hovered ? Theme.text : Theme.muted;
+            animate color { duration: Theme.quick; }
+        }
+    }
+    Rectangle {
+        private property <float> at: Theme.column(Dictation.speech, Names.languages.length);
+        animate at { duration: Theme.lively; easing: spring(0.2); }
+        x: (self.at + 0.5) * root.one - self.width / 2;
+        y: 37px;
+        width: 26px;
+        height: 3px;
+        border-radius: 1.5px;
+        background: Names.color(Dictation.speech);
+    }
+}
+
+/// Before anybody can speak: one button, and how far the download is.
+component Preparation inherits VerticalLayout {
+    private property <ModelStage> stage: Dictation.model.stage;
+    private property <bool> busy: root.stage == ModelStage.loading || root.stage == ModelStage.waiting;
+    spacing: 14px;
+    alignment: start;
+    Hint {
+        font-size: Theme.body;
+        horizontal-alignment: center;
+        text: root.stage == ModelStage.loading ? @tr("It is downloaded once and then works without the internet.")
+            : root.stage == ModelStage.waiting ? @tr("No connection. It goes on by itself as soon as there is one.")
+            : root.stage == ModelStage.damaged ? @tr("The file arrived damaged. Try again.")
+            : root.stage == ModelStage.offline ? @tr("The download did not get through. What has arrived is kept.")
+            : root.stage == ModelStage.failed ? Dictation.model.detail
+            : @tr("{} MB, once. Then it works without the internet, and your voice never leaves this computer.", Dictation.model.size);
+    }
+    Row {
+        alignment: center;
+        if !root.busy: Button {
+            look: Look.primary;
+            icon: @image-url("../../assets/icons/download.svg");
+            text: @tr("Download");
+            clicked => { Dictation.get-model(); }
+        }
+        if root.busy: Button { text: @tr("Stop"); clicked => { Dictation.stop-model(); } }
+    }
+}
+
+/// The first page: the microphone, one sentence, and the language. A text only takes room when there is one.
+export component DictationPage inherits Rectangle {
+    private property <string> key: Settings.keys[Settings.key];
+    /// The key has to be held: a tap does nothing.
+    private property <bool> hold: Settings.mode == 1;
+    /// From 0 to 1: how far the text has come up.
+    private property <float> open: Dictation.practice != "" || practice.has-focus ? 1 : 0;
+    animate open { duration: Theme.lively; easing: ease-in-out-quad; }
+    /// What stands at the bottom.
+    private property <length> foot: 84px;
+
+    /// Where the emblem is. The window draws it, because it also flies to the corner.
+    out property <length> emblem-size: 380px - 170px * root.open;
+    out property <length> emblem-painted-size: root.open >= 1 ? 210px : 380px;
+    out property <length> emblem-y: (1 - root.open) * max(0px, (root.height - root.foot - 380px - 64px) / 2) + 6px * root.open;
+
+    /// Something short that anybody can say, in the language that is spoken.
+    private property <string> example: Dictation.speech == 0 ? "سڵاو، ئەمڕۆ ڕۆژێکی خۆشە" : Dictation.speech == 1 ? "Silav, îro rojeke xweş e" : "Hello, today is a beautiful day";
+    private property <ModelStage> stage: Dictation.model.stage;
+
+    /// The practice box has the cursor.
+    out property <bool> practising: practice.has-focus;
+    public function paste() { practice.paste(); }
+
+    // light from behind while somebody speaks; half as many points are enough for something without edges
+    if Dictation.listening: Image {
+        width: root.emblem-size * 1.9;
+        height: self.width;
+        x: (root.width - self.width) / 2;
+        y: root.emblem-y + root.emblem-size / 2 - self.height / 2;
+        source: Painted.light(Theme.live-glow, 360);
+    }
+
+    // how far the download is, as a ring around the microphone
+    if !Dictation.ready && (root.stage == ModelStage.loading || root.stage == ModelStage.waiting): Image {
+        width: root.emblem-size * 0.9;
+        height: self.width;
+        x: (root.width - self.width) / 2;
+        y: root.emblem-y + (root.emblem-size - self.height) / 2;
+        source: Painted.ring(round(self.width / 1phx), round(Dictation.model.done * 100), Theme.press);
+    }
+
+    title := Label {
+        y: root.emblem-y + root.emblem-size - 14px * (1 - root.open);
+        width: 100%;
+        height: 40px;
+        font-size: 27px - 5px * root.open;
+        font-weight: 700;
+        horizontal-alignment: center;
+        text: Dictation.listening ? @tr("Listening…")
+            : !Dictation.ready && root.stage == ModelStage.loading ? @tr("Downloading… {}", Dictation.model.percent)
+            : !Dictation.ready ? @tr("First, a small download")
+            : Settings.desktop-keys ? @tr("Speak instead of typing")
+            : root.hold ? @tr("Hold {} and speak", root.key)
+            : @tr("Press {} and speak", root.key);
+    }
+    if !Dictation.ready: Preparation {
+        x: (root.width - self.width) / 2;
+        y: title.y + title.height + 4px;
+        width: min(root.width - 180px, 520px);
+        height: self.preferred-height;
+    }
+    if Dictation.ready && Dictation.first && !Dictation.listening && root.open == 0: Label {
+        y: title.y + title.height;
+        width: 100%;
+        color: Theme.muted;
+        horizontal-alignment: center;
+        text: @tr("Try it with: {}", root.example);
+    }
+    if Dictation.listening && !Settings.desktop-keys: Label {
+        y: title.y + title.height;
+        width: 100%;
+        color: Theme.muted;
+        horizontal-alignment: center;
+        text: root.hold ? @tr("Let go to finish. Esc throws it away.") : @tr("Press it again to finish. Esc throws it away.");
+    }
+
+    Rectangle {
+        visible: root.open > 0;
+        opacity: root.open;
+        x: (root.width - self.width) / 2;
+        y: title.y + title.height + 30px + (1 - root.open) * 40px;
+        width: min(root.width - 180px, 680px);
+        height: root.height - root.foot - (root.emblem-y + root.emblem-size + title.height + 30px);
+        practice := TextBox {
+            rtl: Names.rtl(Dictation.speech);
+            placeholder: @tr("Speak now");
+            text <=> Dictation.practice;
+        }
+        VerticalLayout {
+            x: Theme.rtl ? -self.width - 8px : parent.width + 8px;
+            width: 47px;
+            alignment: start;
+            Knob {
+                rest: 36px;
+                icon: @image-url("../../assets/icons/copy.svg");
+                icon-share: 0.5;
+                ink: Theme.accent;
+                label: @tr("Copy");
+                clicked => { Dictation.copy(Dictation.practice); }
+            }
+            Knob {
+                rest: 36px;
+                icon: Saving.pages-icon;
+                icon-share: 0.6;
+                ink: Theme.pink;
+                label: Saving.as-pages;
+                clicked => { Dictation.save(Paper.pdf); }
+            }
+            Knob {
+                rest: 36px;
+                icon: Saving.text-icon;
+                icon-share: 0.6;
+                ink: Theme.teal;
+                label: Saving.as-text;
+                clicked => { Dictation.save(Paper.txt); }
+            }
+            Knob {
+                rest: 36px;
+                icon: @image-url("../../assets/icons/trash.svg");
+                icon-share: 0.5;
+                ink: Theme.muted;
+                label: @tr("Clear");
+                clicked => {
+                    practice.leave();
+                    Dictation.clear();
+                }
+            }
+        }
+    }
+
+    // only what keeps the user from speaking
+    VerticalLayout {
+        x: (root.width - self.width) / 2;
+        y: root.height - root.foot - self.height;
+        width: min(root.width - 180px, 680px);
+        height: self.preferred-height;
+        spacing: 8px;
+        if Dictation.microphone == Microphone.missing: Notice {
+            text: @tr("No microphone is connected. Plug one in and it will be found by itself.");
+        }
+        if Dictation.microphone == Microphone.muted: Notice {
+            text: @tr("The microphone is muted. Turn it on in the sound settings of the desktop.");
+        }
+        if Dictation.microphone == Microphone.no-server: Notice {
+            text: @tr("The sound system of this computer does not answer (PipeWire or PulseAudio).");
+        }
+        if Dictation.microphone == Microphone.refused: Notice {
+            text: @tr("The microphone cannot be used right now.");
+        }
+    }
+
+    Speech {
+        x: (root.width - self.width) / 2;
+        y: root.height - self.height - 18px;
+    }
+}

@@ -1,0 +1,137 @@
+// The main window: the first page, the corner that leads to the others, and the page that is open.
+
+import { Theme, Appearance } from "theme.slint";
+import { Pressable } from "components.slint";
+import { Emblem, Painted } from "emblem.slint";
+import { Dock, Page } from "dock.slint";
+import { Dictation, DictationPage, Microphone } from "pages/dictation.slint";
+import { Files, FilesPage, Recording, FileStage } from "pages/files.slint";
+import { History, HistoryPage, Entry, Age } from "pages/history.slint";
+import { Correction, CorrectionView, Change } from "pages/correction.slint";
+import { Languages, LanguagesPage, Model, ModelStage } from "pages/languages.slint";
+import { Settings, SettingsPage, Names, Hearing } from "pages/settings.slint";
+import { Jirlee } from "jirlee.slint";
+import { Welcome } from "welcome.slint";
+import { Panel, Stage, Trouble } from "panel.slint";
+import { Tray } from "tray.slint";
+import { Toast, ToastView, Said } from "toast.slint";
+import { Saving, Paper } from "saving.slint";
+
+export { Theme, Appearance, Painted, Page, Dictation, Microphone, Files, Recording, FileStage, History, Entry, Age, Languages, Model, ModelStage, Settings, Panel, Stage, Trouble, Tray, Toast, Said, Saving, Paper, Correction, Change, Hearing, Jirlee }
+
+/// A page that comes up when it is opened, next to the corner.
+component Sheet inherits Rectangle {
+    /// The width of the window.
+    in property <length> all;
+    private property <float> here;
+    animate here { duration: 260ms; easing: ease-out-quad; }
+    init => { root.here = 1; }
+    /// Room for the corner; in a wide window the page stands in the middle.
+    private property <length> aside: max(78px, (root.all - root.width) / 2);
+    width: min(root.all - 78px, 920px);
+    x: Theme.rtl ? root.all - root.width - root.aside : root.aside;
+    y: (1 - root.here) * 22px;
+    height: 100%;
+    opacity: root.here;
+    @children
+}
+
+export component MainWindow inherits Window {
+    in-out property <Page> page;
+    changed page => { if (root.page != Page.settings) { Settings.left(); } }
+    /// Asks for the language before anything else.
+    in-out property <bool> welcoming;
+    callback welcomed(language: int);
+    /// The cursor is in a text of this window that takes what is dictated.
+    out property <bool> writing: correction.writing || (root.page == Page.dictation && dictation.practising);
+    public function paste() {
+        if (correction.writing) {
+            correction.paste();
+        } else {
+            dictation.paste();
+        }
+    }
+
+    title: "Jirlee Lab";
+    icon: @image-url("../assets/icon.svg");
+    background: Theme.window;
+    default-font-family: Theme.font;
+    default-font-size: Theme.body;
+    preferred-width: 960px;
+    preferred-height: 680px;
+    min-width: 800px;
+    min-height: 560px;
+
+    // always there: the text of a dictation has to find it, whichever page is open
+    dictation := DictationPage {
+        width: 100%;
+        height: 100%;
+        visible: root.page == Page.dictation;
+    }
+    if root.page == Page.files: Sheet { all: root.width; FilesPage { } }
+    if root.page == Page.history: Sheet { all: root.width; HistoryPage { } }
+    if root.page == Page.languages: Sheet { all: root.width; LanguagesPage { } }
+    if root.page == Page.settings: Sheet { all: root.width; SettingsPage { } }
+
+    dock := Dock {
+        x: Theme.rtl ? root.width - self.width - 14px : 14px;
+        y: 14px;
+        page <=> root.page;
+    }
+
+    // in the middle of the first page it is the button that starts; from the corner it leads back there
+    emblem := Pressable {
+        private property <bool> home: root.page == Page.dictation;
+        private property <float> away: self.home ? 0 : 1;
+        animate away { duration: Theme.lively; easing: ease-in-out-quad; }
+        private property <length> corner: dock.place * 1.12;
+        private property <length> size: dictation.emblem-size + (self.corner - dictation.emblem-size) * self.away;
+        label: !self.home ? @tr("Dictation") : !Dictation.ready ? @tr("Download") : Dictation.listening ? @tr("Finish") : @tr("Start");
+        accessible-role: button;
+        width: self.size * 0.66;
+        height: self.width;
+        ring: self.width / 2;
+        x: (root.width - self.width) / 2 * (1 - self.away) + (dock.x + (dock.place - self.width) / 2) * self.away;
+        y: (dictation.emblem-y + self.size * 0.17) * (1 - self.away) + (dock.y + (dock.place - self.height) / 2) * self.away;
+        clicked => {
+            if (self.home && !Dictation.ready) {
+                Dictation.get-model();
+            } else if (self.home) {
+                Dictation.toggle();
+            } else {
+                root.page = Page.dictation;
+            }
+        }
+        Emblem {
+            width: emblem.size;
+            height: self.width;
+            painted-size: emblem.away >= 1 ? emblem.corner : dictation.emblem-painted-size;
+            swing: Dictation.swing;
+            // leans into the flight, and towards the mouse
+            lean: emblem.away * (1 - emblem.away) * 40 + self.tilt;
+            private property <bool> here;
+            init => { self.here = true; }
+            private property <float> tilt: !self.here ? -12 : emblem.home && emblem.hovered ? 7 : 0;
+            animate tilt { duration: 900ms; easing: spring(0.65); }
+            lift: self.width * (emblem.pressed ? -0.01 : emblem.hovered ? 0.025 : 0);
+            animate lift { duration: Theme.lively; easing: spring(0.4); }
+            levels: Dictation.levels;
+            listening: Dictation.listening;
+        }
+    }
+
+    correction := CorrectionView { }
+
+    toast := ToastView {
+        x: (root.width - self.width) / 2;
+        // above the languages of the first page
+        y: root.height - self.height - (root.page == Page.dictation ? 74px : 26px);
+    }
+
+    if root.welcoming: Welcome {
+        chosen(language) => {
+            root.welcoming = false;
+            root.welcomed(language);
+        }
+    }
+}
