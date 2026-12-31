@@ -1,0 +1,33 @@
+[package]
+name = "jirlee-core"
+description = "Speech recognition, dictation, models and subtitles for Jirlee Lab"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+directories.workspace = true
+flate2.workspace = true
+harfrust.workspace = true
+pdf-writer.workspace = true
+rustls.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+subsetter.workspace = true
+symphonia.workspace = true
+thiserror.workspace = true
+tinyasr.workspace = true
+unicode-bidi.workspace = true
+ureq.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

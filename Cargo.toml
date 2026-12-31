@@ -1,0 +1,72 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-or-later"
+authors = ["Team Jirlee"]
+homepage = "https://jirlee.com"
+repository = "https://github.com/Jirlee/jirlee-lab"
+publish = false
+
+[workspace.dependencies]
+jirlee-core = { path = "crates/core" }
+jirlee-platform = { path = "crates/platform" }
+tinyasr = { path = "vendor/tinyasr" }
+
+arboard = { version = "3.7", default-features = false, features = ["wayland-data-control"] }
+ashpd = { version = "0.13", default-features = false, features = ["async-io", "file_chooser", "global_shortcuts", "remote_desktop", "screencast"] }
+clap = { version = "4.6", features = ["derive", "env"] }
+directories = "6"
+flate2 = "1.2"
+futures = { version = "0.3", default-features = false, features = ["executor", "std"] }
+harfrust = "0.12"
+pdf-writer = "0.16"
+pulseaudio = "0.3.2"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.11"
+signal-hook = { version = "0.3", default-features = false, features = ["iterator"] }
+slint = { version = "1.19", default-features = false, features = ["accessibility", "backend-winit-x11", "compat-1-2", "renderer-software", "std", "system-tray", "unstable-winit-030"] }
+slint-build = "1.19"
+subsetter = { version = "0.2.6", default-features = false }
+symphonia = { version = "0.5.5", default-features = false, features = ["aac", "flac", "isomp4", "mkv", "mp3", "ogg", "pcm", "vorbis", "wav"] }
+tempfile = "3"
+thiserror = "2"
+unicode-bidi = "0.3.18"
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+x11rb = { version = "0.13", features = ["randr", "xinput", "xtest"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Small libraries, a fast engine. The app itself must stay at the default level 3: with "s" there,
+# link-time optimisation makes the engine half as fast.
+[profile.release.package."*"]
+opt-level = "s"
+
+[profile.release.package.tinyasr]
+opt-level = 3
+
+# It paints every pixel of the windows.
+[profile.release.package.i-slint-renderer-software]
+opt-level = 3
+
+# Recognition is too slow to use without optimisation.
+[profile.dev.package.tinyasr]
+opt-level = 3
