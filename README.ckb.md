@@ -94,7 +94,7 @@ gh attestation verify jirlee-lab_*.deb --repo Jirlee/jirlee-lab
 ## زیاتر لە Jirlee
 
 - **[فەرهەنگی Jirlee](https://jirlee.com):** فەرهەنگ و وەرگێڕانی کوردی.
-- ‏**[Jirlee Pad](https://pad.jirlee.com):** پشکنینی ڕێنووس بۆ هەورامی.
+- **‏[Jirlee Pad](https://pad.jirlee.com):** پشکنینی ڕێنووس بۆ هەورامی.
 
 ## مۆڵەت
 
