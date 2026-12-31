@@ -173,7 +173,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: podman build --file packaging/Containerfile --tag "$IMAGE:${GITHUB_REF_NAME#v}" --tag "$IMAGE:latest" .
+      - run: >
+          podman build --file packaging/Containerfile
+          --label "org.opencontainers.image.version=${GITHUB_REF_NAME#v}"
+          --label "org.opencontainers.image.revision=$GITHUB_SHA"
+          --tag "$IMAGE:${GITHUB_REF_NAME#v}" --tag "$IMAGE:latest" .
       - name: It starts, and its model is inside
         run: podman run --rm --network none "$IMAGE:latest" models list | grep "ckb .*installed"
       - run: podman login docker.io --username "$USERNAME" --password-stdin <<< "$TOKEN"

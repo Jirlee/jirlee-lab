@@ -8,7 +8,7 @@
 
 Voice typing for Linux in Sorani, Kurmanji and English. Small, fast and offline.
 
-[![Release](https://img.shields.io/github/v/release/Jirlee/jirlee-lab?style=flat-square&label=release&color=2f64e0)](https://github.com/Jirlee/jirlee-lab/releases/latest) [![Checks](https://img.shields.io/github/actions/workflow/status/Jirlee/jirlee-lab/ci-cd.yml?style=flat-square&branch=main&label=checks)](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-0b87ad?style=flat-square)](LICENSE) [![Team Jirlee](https://img.shields.io/badge/made%20by-Team%20Jirlee-7442d6?style=flat-square)](https://jirlee.com)
+[![Release](https://img.shields.io/github/v/release/Jirlee/jirlee-lab?style=flat-square&label=release&color=2f64e0)](https://github.com/Jirlee/jirlee-lab/releases/latest) [![Checks](https://img.shields.io/github/actions/workflow/status/Jirlee/jirlee-lab/ci-cd.yml?style=flat-square&branch=main&label=checks)](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml) [![Docker Hub](https://img.shields.io/docker/v/jirleelingo/jirlee-lab?style=flat-square&sort=semver&label=docker&color=0b87ad)](https://hub.docker.com/r/jirleelingo/jirlee-lab) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-0b87ad?style=flat-square)](LICENSE) [![Team Jirlee](https://img.shields.io/badge/made%20by-Team%20Jirlee-7442d6?style=flat-square)](https://jirlee.com)
 
 **English** · [Kurdî](README.kmr.md) · [کوردی](README.ckb.md)
 
@@ -185,15 +185,15 @@ jirlee-cli transcribe -f pdf talk.mp3   # pages to print or to send
 <details>
 <summary><b>In a container, with Podman or Docker</b></summary>
 
-The image holds `jirlee-cli` with the Kurdish model inside, and needs no network:
+The [image on Docker Hub](https://hub.docker.com/r/jirleelingo/jirlee-lab) holds `jirlee-cli` with the Kurdish model inside, and needs no network once you have it:
 
 ```sh
-podman build -f packaging/Containerfile -t jirlee-lab .
-podman run --rm --network none -v "$PWD:/work:z" jirlee-lab transcribe -f srt talk.mp3
+podman pull docker.io/jirleelingo/jirlee-lab
+podman run --rm --network none -v "$PWD:/work:z" docker.io/jirleelingo/jirlee-lab transcribe -f srt talk.mp3
 ```
 
 - **With Docker,** add `--user "$(id -u):$(id -g)"` to `run`, so that the written files belong to you.
-- **For English too,** build with `--build-arg MODELS="ckb en"`.
+- **For English too,** build it yourself: `podman build -f packaging/Containerfile --build-arg MODELS="ckb en" -t jirlee-lab .`
 - **What it leaves out:** `ffmpeg`, and dictation, which needs the keys, sound and windows of your desktop.
 
 </details>

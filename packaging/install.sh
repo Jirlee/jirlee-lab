@@ -13,7 +13,8 @@ fi
 
 for part in bin share; do
     mkdir -p "$to/$part"
-    cp -r "$part/." "$to/$part/"
+    # an update may arrive while the program is running, and a running file cannot be overwritten, only replaced
+    cp -r --remove-destination "$part/." "$to/$part/"
 done
 # the menu of some desktops does not look for programs in ~/.local/bin
 sed -i "s|^Exec=jirlee-lab|Exec=\"$to/bin/jirlee-lab\"|" "$to/share/applications/io.github.jirlee.JirleeLab.desktop"
