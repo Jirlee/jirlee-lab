@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A weakness in security
+    url: https://github.com/Jirlee/jirlee-lab/security/advisories/new
+    about: Please report it here in private, not as an issue.
+  - name: Jirlee Dictionary
+    url: https://jirlee.com
+    about: Kurdish dictionary and translation, also by Team Jirlee.
+  - name: Jirlee Pad
+    url: https://pad.jirlee.com
+    about: A writing pad with spell check for Hawrami.

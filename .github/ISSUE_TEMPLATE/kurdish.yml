@@ -1,0 +1,23 @@
+name: A Kurdish text sounds wrong
+description: Correct a word or sentence in the program or in the documents.
+labels: [language]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Sorani, Kurmanji]
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What it says now, and where
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What it should say
+    validations:
+      required: true

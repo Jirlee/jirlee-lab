@@ -1,0 +1,43 @@
+name: Something does not work
+description: Tell us what went wrong. You can write in Kurdish or English.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: I held Right Ctrl and spoke, but no text appeared.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      placeholder: |
+        1. Open …
+        2. Press …
+  - type: input
+    id: version
+    attributes:
+      label: Version of Jirlee Lab
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Linux and desktop
+      placeholder: Ubuntu 24.04, GNOME, Wayland
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language you spoke
+      options: [Sorani, Kurmanji, English, None of them]
+  - type: textarea
+    id: output
+    attributes:
+      label: Messages
+      description: What it prints when you start `jirlee-lab` in a terminal. Remove anything private.
+      render: text
