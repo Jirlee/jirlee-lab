@@ -24,8 +24,8 @@ cargo test --workspace --locked
 
 | Folder | Contents |
 |---|---|
-| `crates/core` | Languages, models, recognition, subtitles, PDF pages, history. Knows nothing about the desktop |
-| `crates/platform` | Keys, pasting, microphone, clipboard, on X11 and Wayland |
+| `crates/core` | Languages, models, recognition, subtitles, PDF pages, encrypted history. Knows nothing about the desktop |
+| `crates/platform` | Keys, pasting, microphone, clipboard, password store, screenshots, on X11 and Wayland |
 | `crates/app` | The `jirlee-lab` program: `ui/` is what you see, `src/` is what runs behind it |
 | `crates/cli` | The `jirlee-cli` program |
 | `vendor/tinyasr` | Telegram's speech engine |

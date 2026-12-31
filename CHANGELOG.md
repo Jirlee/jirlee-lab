@@ -2,6 +2,22 @@
 
 Version numbers follow [Semantic Versioning](https://semver.org).
 
+## 0.3.0 (2026-12-31)
+
+What you say stays yours. New in this version:
+
+- **The history is encrypted.** The key is in the password store of your desktop. An older history is encrypted at the first start, and the readable file is deleted.
+- **Delete everything I have said:** one button in the settings deletes the history, its key, and the texts in the window.
+- **Your words stay off screenshots.** On X11 they are covered when you press the Print key or open a program for screenshots. No Linux app can prevent every screenshot, and on Wayland none is noticed. If your words must stay hidden, choose "Never" under "Show what I say". [What it can and cannot do](https://github.com/Jirlee/jirlee-lab/blob/main/SECURITY.md#what-it-cannot-do)
+
+Version 0.2 cannot read the encrypted history. If you go back to it, it starts with an empty one.
+
+**Install or update:** on Debian 12, Ubuntu 22.04 and newer, download the `.deb` and run `sudo apt install ./jirlee-lab_*.deb`. On other systems, unpack the `.tar.gz` and run `./install.sh`. Both are for x86-64 computers. If Jirlee Lab is open, quit it in the settings and start it again.
+
+**Not tested yet:** GNOME and KDE on Wayland, on real desktops. If you try one, please [tell us](https://github.com/Jirlee/jirlee-lab/issues/new/choose) how it went.
+
+Made by [Team Jirlee](https://jirlee.com). [Check that your copy is the original](https://github.com/Jirlee/jirlee-lab#is-it-the-original).
+
 ## 0.2.1 (2026-12-31)
 
 Voice typing in Sorani, Kurmanji and English, on your own computer. New in this version:

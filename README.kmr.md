@@ -32,6 +32,8 @@ Nivîsandina bi deng ji bo Linuxê, bi kurmancî, soranî û îngilîzî. Biçû
 - **Ziman şaş e?** Dema ku diaxivî, li panelê pêl navê zimên bike: her tiştê ku te gotiye bi zimanê din tê xwendin.
 - **Mîkrofon bêdeng e?** Bername bixwe ji te re dibêje, û di mîhengan de tu dikarî wê biceribînî.
 - **Dîrok.** Di nivîsên berê de bigere, stêrkê bide yên girîng, û ya ku te bi şaşî jêbiriye vegerîne.
+- **Dîroka te şîfrekirî ye.** Mifte di cihê şîfreyan ê sîstema te de ye. Bi bişkokekê tu dikarî her tiştê ku te gotiye, bi mifteyê re, jê bibî.
+- **Ne di wêneyên ekranê de.** Li ser X11, dema ku tu pêl bişkoka Print bikî an bernameyeke wêneyên ekranê vekî, peyvên te tên nixumandin. Li ser Linuxê tu bername nikare rê li her wêneyê bigire, lewma tu dikarî hilbijêrî ku ew qet neyên nîşandan.
 
 ## Sazkirin
 
