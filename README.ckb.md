@@ -8,13 +8,13 @@
 
 نووسین بە دەنگ بۆ Linux، بە سۆرانی، کورمانجی و ئینگلیزی. بچووک و خێرایە و بێ ئینتەرنێت کار دەکات.
 
-[![Release](https://img.shields.io/github/v/release/Jirlee/jirlee-lab?label=release&color=2f64e0)](https://github.com/Jirlee/jirlee-lab/releases/latest) [![Checks](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-0b87ad)](LICENSE) [![Team Jirlee](https://img.shields.io/badge/made%20by-Team%20Jirlee-7442d6)](https://jirlee.com)
+[![Release](https://img.shields.io/github/v/release/Jirlee/jirlee-lab?style=flat-square&label=release&color=2f64e0)](https://github.com/Jirlee/jirlee-lab/releases/latest) [![Checks](https://img.shields.io/github/actions/workflow/status/Jirlee/jirlee-lab/ci-cd.yml?style=flat-square&branch=main&label=checks)](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-0b87ad?style=flat-square)](LICENSE) [![Team Jirlee](https://img.shields.io/badge/made%20by-Team%20Jirlee-7442d6?style=flat-square)](https://jirlee.com)
 
 **کوردی** · [Kurdî](README.kmr.md) · [English](README.md)
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/first-page-ckb-light.png">
-  <img src="docs/first-page-ckb-dark.png" width="720" alt="لاپەڕەی یەکەم: مایکرۆفۆنێک، یەک ڕستە و سێ زمان">
+  <source media="(prefers-color-scheme: light)" srcset="docs/demo-ckb-light.webp">
+  <img src="docs/demo-ckb-dark.webp" width="720" alt="ڕستەیەک دەگوترێت، مایکرۆفۆنەکە سوور دەبێت و دەقەکە دەردەکەوێت، لەگەڵ دوگمەکانی کۆپی، PDF و دەق">
 </picture>
 
 [دابەزاندن](https://github.com/Jirlee/jirlee-lab/releases/latest) · [دامەزراندن](#دامەزراندن) · [یارمەتیمان بدە](#یارمەتیمان-بدە) · [jirlee.com](https://jirlee.com)
@@ -34,19 +34,6 @@
 - **زمانەکە هەڵەیە؟** لە کاتی قسەکردندا لە پانێڵەکە کلیک لە ناوی زمانەکە بکە، هەموو قسەکانت بە زمانەکەی تر دەخوێنرێتەوە.
 - **مایکرۆفۆنەکە بێدەنگە؟** بەرنامەکە خۆی پێت دەڵێت، و لە ڕێکخستنەکاندا دەتوانیت تاقی بکەیتەوە.
 - **مێژوو.** لە دەقەکانی پێشوودا بگەڕێ، ئەستێرە لە گرنگەکان بدە، و ئەوەی بە هەڵە سڕیوتەتەوە بیگەڕێنەوە.
-
-</div>
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/written-ckb-light.png">
-  <img src="docs/written-ckb-dark.png" width="640" alt="دەقێک و لە تەنیشتی چوار دوگمە: کۆپی، PDF، دەق و سڕینەوە">
-</picture>
-
-</div>
-
-<div dir="rtl">
 
 ## دامەزراندن
 
@@ -91,8 +78,10 @@ gh attestation verify jirlee-lab_*.deb --repo Jirlee/jirlee-lab
 ## لە کام سیستەمدا کار دەکات
 
 - ‏**X11:** بە تەواوی کار دەکات.
-- ‏**GNOME 48 یان نوێتر و KDE Plasma لەسەر Wayland:** سیستەمەکە دوگمەیەکت لێ دەپرسێت و یەک جار مۆڵەت دەخوازێت. هێشتا لەسەر سیستەمی ڕاستەقینە تاقی نەکراوەتەوە.
+- ‏**GNOME 48 یان نوێتر و KDE Plasma لەسەر Wayland:** سیستەمەکە دوگمەیەکت لێ دەپرسێت و یەک جار مۆڵەت دەخوازێت.
 - ‏**Sway، labwc و هاوشێوەکانیان:** فەرمانی <code dir="ltr">jirlee-lab toggle</code> بخە سەر دوگمەیەک. دەقەکە دەچێتە کلیپبۆرد.
+
+> **تێبینی:** ‏GNOME و KDE لەسەر Wayland هێشتا لەسەر سیستەمی ڕاستەقینە تاقی نەکراونەتەوە. ئەگەر تاقیت کردەوە، [پێمان بڵێ](https://github.com/Jirlee/jirlee-lab/issues/new/choose).
 
 ## چەند وردە
 

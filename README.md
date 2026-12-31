@@ -8,13 +8,13 @@
 
 Voice typing for Linux in Sorani, Kurmanji and English. Small, fast and offline.
 
-[![Release](https://img.shields.io/github/v/release/Jirlee/jirlee-lab?label=release&color=2f64e0)](https://github.com/Jirlee/jirlee-lab/releases/latest) [![Checks](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-0b87ad)](LICENSE) [![Team Jirlee](https://img.shields.io/badge/made%20by-Team%20Jirlee-7442d6)](https://jirlee.com)
+[![Release](https://img.shields.io/github/v/release/Jirlee/jirlee-lab?style=flat-square&label=release&color=2f64e0)](https://github.com/Jirlee/jirlee-lab/releases/latest) [![Checks](https://img.shields.io/github/actions/workflow/status/Jirlee/jirlee-lab/ci-cd.yml?style=flat-square&branch=main&label=checks)](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-0b87ad?style=flat-square)](LICENSE) [![Team Jirlee](https://img.shields.io/badge/made%20by-Team%20Jirlee-7442d6?style=flat-square)](https://jirlee.com)
 
 **English** · [Kurdî](README.kmr.md) · [کوردی](README.ckb.md)
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/first-page-en-light.png">
-  <img src="docs/first-page-en-dark.png" width="720" alt="The first page: a microphone, one sentence and three languages">
+  <source media="(prefers-color-scheme: light)" srcset="docs/demo-en-light.webp">
+  <img src="docs/demo-en-dark.webp" width="720" alt="Somebody speaks Kurmanji, the microphone turns red, and the text appears, with buttons to copy it or save it as a PDF or a text file">
 </picture>
 
 [Download](https://github.com/Jirlee/jirlee-lab/releases/latest) · [Install](#install) · [Command line](#on-the-command-line) · [Accuracy](#accuracy) · [Help us](#help-us) · [jirlee.com](https://jirlee.com)
@@ -59,15 +59,6 @@ Bi kurdî biaxive û Jirlee Lab gotinên te dike nivîs, li cihê ku nîşander�
 
 </div>
 
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/written-en-light.png">
-  <img src="docs/written-en-dark.png" width="640" alt="A dictated text, and next to it four buttons: copy, save as PDF, save as text, delete">
-</picture>
-
-</div>
-
 ## Install
 
 Download the [latest release](https://github.com/Jirlee/jirlee-lab/releases/latest) for 64-bit PCs (x86-64).
@@ -80,7 +71,8 @@ sudo apt install ./jirlee-lab_*.deb
 
 **Any other Linux:** unpack the `.tar.gz` and run `./install.sh`. It installs for your user only, and `./install.sh --remove` takes it away again.
 
-At the first start, choose your language and press the one button there is. It downloads the model once. Kurdish is 42.6 MB and brings both Sorani and Kurmanji.
+> [!TIP]
+> At the first start, choose your language and press the one button there is. It downloads the model once. Kurdish is 42.6 MB and brings both Sorani and Kurmanji.
 
 ### Is it the original?
 
@@ -98,11 +90,33 @@ gh attestation verify jirlee-lab_*.deb --repo Jirlee/jirlee-lab
 
 ### Build it yourself
 
+<details>
+<summary>What you need, and one command</summary>
+
 You need [Rust](https://rustup.rs) 1.95 or newer, a C compiler, and two packages:
 
 ```sh
 sudo apt install libfontconfig-dev libxkbcommon-dev   # Debian and Ubuntu
 packaging/build.sh                                    # writes a .deb and a .tar.gz into dist/
+```
+
+</details>
+
+## How it works
+
+```mermaid
+flowchart LR
+    key["Talk key"] --> microphone["Microphone"]
+    subgraph computer["Everything on your computer"]
+        microphone --> speech["Speech or silence?"]
+        recording["Audio or video file"] --> speech
+        speech --> engine["tinyasr<br>writes it down"]
+        engine --> words["Your names<br>and corrections"]
+    end
+    words --> cursor["Your cursor"]
+    words --> history["History"]
+    words --> files["PDF, TXT, SRT,<br>VTT, LRC, JSON"]
+    history --> files
 ```
 
 ## Which desktops
@@ -113,11 +127,19 @@ packaging/build.sh                                    # writes a .deb and a .tar
 | GNOME 48 or newer, KDE Plasma (Wayland) | The desktop asks you for a key | The cursor, after you allow it once |
 | Sway, labwc and similar (Wayland) | Bind `jirlee-lab toggle` to a key | The clipboard |
 
-Tested on Xfce with X11, and on labwc. **GNOME and KDE on Wayland have not been tested on real desktops yet.** If you try one, please tell us how it went.
+Tested on Xfce with X11, and on labwc.
+
+> [!NOTE]
+> GNOME and KDE on Wayland have not been tested on real desktops yet. If you try one, please [tell us](https://github.com/Jirlee/jirlee-lab/issues/new/choose) how it went.
 
 ## Speed
 
-Measured on a 4-core Intel i5-7400 from 2017, without using a graphics card.
+Half an hour of speech is written down in about a minute, on a computer from 2017 and without a graphics card.
+
+<details>
+<summary>All measurements</summary>
+
+Measured on a 4-core Intel i5-7400.
 
 | What | Measured |
 |---|---|
@@ -127,6 +149,8 @@ Measured on a 4-core Intel i5-7400 from 2017, without using a graphics card.
 | Waiting in the background | No processor time, 27 MB of memory |
 | While you speak | About two of the four cores, 150 MB of memory |
 | Size | About 10 MB as a `.deb`, plus 42.6 MB for the Kurdish model |
+
+</details>
 
 ## Accuracy
 
@@ -139,7 +163,8 @@ Measured on 80 public recordings per row. Lower is better.
 | Kurmanji, Common Voice 17 | 9.1 % | 1.8 % |
 | English, FLEURS | 7.3 % | 3.6 % |
 
-Expect to correct about one word in three in Sorani. The low share of wrong letters suggests that most of these words are nearly right.
+> [!IMPORTANT]
+> Expect to correct about one word in three in Sorani. The low share of wrong letters suggests that most of these words are nearly right.
 
 With `-l auto` and all three languages installed, the language of a single sentence was right for 78 of 80 Kurmanji and 141 of 160 Sorani recordings.
 

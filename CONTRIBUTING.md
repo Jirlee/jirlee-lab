@@ -31,6 +31,14 @@ cargo test --workspace --locked
 | `vendor/tinyasr` | Telegram's speech engine |
 | `packaging` | The `.deb`, the `.tar.gz` and the container image |
 
+```mermaid
+flowchart TD
+    app["crates/app<br>the program"] --> core["crates/core"]
+    app --> platform["crates/platform"] --> core
+    cli["crates/cli<br>the command line"] --> core
+    core --> engine["vendor/tinyasr"]
+```
+
 ## What the interface is built with
 
 | Part | Built with |

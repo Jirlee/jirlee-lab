@@ -8,13 +8,13 @@
 
 Nivîsandina bi deng ji bo Linuxê, bi kurmancî, soranî û îngilîzî. Biçûk û bilez e û bê înternet dixebite.
 
-[![Release](https://img.shields.io/github/v/release/Jirlee/jirlee-lab?label=release&color=2f64e0)](https://github.com/Jirlee/jirlee-lab/releases/latest) [![Checks](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-0b87ad)](LICENSE) [![Team Jirlee](https://img.shields.io/badge/made%20by-Team%20Jirlee-7442d6)](https://jirlee.com)
+[![Release](https://img.shields.io/github/v/release/Jirlee/jirlee-lab?style=flat-square&label=release&color=2f64e0)](https://github.com/Jirlee/jirlee-lab/releases/latest) [![Checks](https://img.shields.io/github/actions/workflow/status/Jirlee/jirlee-lab/ci-cd.yml?style=flat-square&branch=main&label=checks)](https://github.com/Jirlee/jirlee-lab/actions/workflows/ci-cd.yml) [![Licence](https://img.shields.io/badge/licence-GPL--3.0--or--later-0b87ad?style=flat-square)](LICENSE) [![Team Jirlee](https://img.shields.io/badge/made%20by-Team%20Jirlee-7442d6?style=flat-square)](https://jirlee.com)
 
 **Kurdî** · [English](README.md) · [کوردی](README.ckb.md)
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/first-page-kmr-light.png">
-  <img src="docs/first-page-kmr-dark.png" width="720" alt="Rûpela yekem: mîkrofonek, hevokek û sê ziman">
+  <source media="(prefers-color-scheme: light)" srcset="docs/demo-kmr-light.webp">
+  <img src="docs/demo-kmr-dark.webp" width="720" alt="Hevokek tê gotin, mîkrofon sor dibe û nivîs xuya dibe, bi bişkokên kopî, PDF û nivîsê">
 </picture>
 
 [Daxistin](https://github.com/Jirlee/jirlee-lab/releases/latest) · [Sazkirin](#sazkirin) · [Alîkariya me bike](#alîkariya-me-bike) · [jirlee.com](https://jirlee.com)
@@ -32,15 +32,6 @@ Nivîsandina bi deng ji bo Linuxê, bi kurmancî, soranî û îngilîzî. Biçû
 - **Ziman şaş e?** Dema ku diaxivî, li panelê pêl navê zimên bike: her tiştê ku te gotiye bi zimanê din tê xwendin.
 - **Mîkrofon bêdeng e?** Bername bixwe ji te re dibêje, û di mîhengan de tu dikarî wê biceribînî.
 - **Dîrok.** Di nivîsên berê de bigere, stêrkê bide yên girîng, û ya ku te bi şaşî jêbiriye vegerîne.
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/written-kmr-light.png">
-  <img src="docs/written-kmr-dark.png" width="640" alt="Nivîsek û li kêleka wê çar bişkok: kopî, PDF, nivîs û jêbirin">
-</picture>
-
-</div>
 
 ## Sazkirin
 
@@ -73,8 +64,11 @@ gh attestation verify jirlee-lab_*.deb --repo Jirlee/jirlee-lab
 ## Li ser kîjan sîstemê dixebite
 
 - **X11:** bi temamî dixebite.
-- **GNOME 48 an nûtir û KDE Plasma li ser Wayland:** sîstem ji te bişkokekê dipirse û carekê destûrê dixwaze. Hîn li ser sîstemên rastîn nehatiye ceribandin.
+- **GNOME 48 an nûtir û KDE Plasma li ser Wayland:** sîstem ji te bişkokekê dipirse û carekê destûrê dixwaze.
 - **Sway, labwc û yên wekî wan:** fermana `jirlee-lab toggle` bi bişkokekê ve girê bide. Nivîs diçe panoyê.
+
+> [!NOTE]
+> GNOME û KDE li ser Wayland hîn li ser sîstemên rastîn nehatine ceribandin. Eger tu biceribînî, [ji me re bibêje](https://github.com/Jirlee/jirlee-lab/issues/new/choose).
 
 ## Çiqas rast e
 
