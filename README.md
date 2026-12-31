@@ -102,23 +102,6 @@ packaging/build.sh                                    # writes a .deb and a .tar
 
 </details>
 
-## How it works
-
-```mermaid
-flowchart LR
-    key["Talk key"] --> microphone["Microphone"]
-    subgraph computer["Everything on your computer"]
-        microphone --> speech["Speech or silence?"]
-        recording["Audio or video file"] --> speech
-        speech --> engine["tinyasr<br>writes it down"]
-        engine --> words["Your names<br>and corrections"]
-    end
-    words --> cursor["Your cursor"]
-    words --> history["History"]
-    words --> files["PDF, TXT, SRT,<br>VTT, LRC, JSON"]
-    history --> files
-```
-
 ## Which desktops
 
 | Desktop | Talk key | Text goes to |
