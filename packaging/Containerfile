@@ -21,6 +21,7 @@ LABEL org.opencontainers.image.title="Jirlee Lab" \
       org.opencontainers.image.vendor="Team Jirlee" \
       org.opencontainers.image.url="https://jirlee.com" \
       org.opencontainers.image.source="https://github.com/Jirlee/jirlee-lab" \
+      org.opencontainers.image.documentation="https://hub.docker.com/r/jirleelingo/jirlee-lab" \
       org.opencontainers.image.description="Kurdish speech to text, for Sorani and Kurmanji. Runs offline." \
       org.opencontainers.image.licenses="GPL-3.0-or-later AND Apache-2.0 AND MIT"
 COPY --from=build /app/bin/jirlee-cli /jirlee-cli
