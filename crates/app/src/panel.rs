@@ -120,6 +120,11 @@ impl FloatingPanel {
         self.panel.set_open(text.open.as_str().into());
     }
 
+    /// Hides the words of this dictation, or shows them.
+    pub fn veil(&self, veiled: bool) {
+        self.panel.set_veiled(veiled);
+    }
+
     /// Swings the microphone with the voice.
     pub fn swing(&self, swing: f32) {
         self.panel.set_swing(swing);

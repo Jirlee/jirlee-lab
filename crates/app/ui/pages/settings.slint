@@ -1,9 +1,13 @@
 import { Theme } from "../theme.slint";
-import { Row, Label, Hint, Heading, Card, Choice, Switch, Setting, Line, Scroll, TextBox, Button } from "../components.slint";
+import { Row, Label, Hint, Heading, Card, Choice, Switch, Setting, Line, Scroll, TextBox, Button, Look } from "../components.slint";
 import { JirleeFoot } from "../jirlee.slint";
+import { Privacy } from "../privacy.slint";
 
 /// What a trial of the microphone has shown.
 export enum Hearing { waiting, good, nothing }
+
+/// Where the key to the history is.
+export enum KeyPlace { unknown, password-store, file }
 
 /// The languages in the order the program knows them, each called by its own name.
 export global Names {
@@ -24,6 +28,9 @@ export global Settings {
     in-out property <bool> hush;
     in-out property <bool> autostart;
     in-out property <bool> history;
+    in property <KeyPlace> key-place;
+    /// Whether what was said can be seen: always, not on screenshots, or never.
+    in-out property <int> words-on-screen;
     in-out property <string> words;
     /// The desktop decides about the talk key: Wayland.
     in property <bool> desktop-keys;
@@ -155,15 +162,51 @@ export component SettingsPage inherits VerticalLayout {
                     }
                     Line { }
                     Setting {
-                        title: @tr("Keep a history");
-                        hint: @tr("Only the text, only on this computer.");
-                        Switch { label: parent.title; on <=> Settings.history; changed => { Settings.changed(); } }
-                    }
-                    Line { }
-                    Setting {
                         title: @tr("Start with the computer");
                         hint: @tr("It waits in the background until you press the talk key.");
                         Switch { label: parent.title; on <=> Settings.autostart; changed(on) => { Settings.set-autostart(on); } }
+                    }
+                }
+            }
+
+            Card {
+                VerticalLayout {
+                    padding-left: 20px;
+                    padding-right: 20px;
+                    Setting {
+                        title: @tr("Keep a history");
+                        hint: Settings.key-place == KeyPlace.password-store ? @tr("Only the text, encrypted. The key is in the password store of your desktop.")
+                            : Settings.key-place == KeyPlace.file ? @tr("Only the text, encrypted. Your desktop has no password store, so the key is in a file that only your account may read.")
+                            : @tr("Only the text, encrypted, and only on this computer.");
+                        Switch { label: parent.title; on <=> Settings.history; changed => { Settings.changed(); } }
+                    }
+                    Line { }
+                    VerticalLayout {
+                        padding-top: 12px;
+                        padding-bottom: 12px;
+                        spacing: 10px;
+                        Label { text: @tr("Show what I say"); font-weight: 600; }
+                        Row {
+                            alignment: start;
+                            Choice { options: [@tr("Always"), @tr("Not on screenshots"), @tr("Never")]; chosen <=> Settings.words-on-screen; picked => { Settings.changed(); } }
+                        }
+                        Hint {
+                            text: Settings.words-on-screen == 0 ? @tr("Your words are on every screenshot as well.")
+                                : Settings.words-on-screen == 2 ? @tr("The small window only tells that it is listening. In this window your words appear under the mouse.")
+                                : Settings.desktop-keys ? @tr("On this desktop no app can notice a screenshot. If your words must not be on one, choose “Never”.")
+                                : @tr("Your words are covered when you press the Print key or open a program for screenshots. A click shows them again. No app can prevent every screenshot, so “Never” is safer.");
+                        }
+                    }
+                    Line { }
+                    Setting {
+                        title: @tr("Delete everything I have said");
+                        hint: @tr("The history with its key, and all texts in this window. Your settings and your own words stay.");
+                        Row {
+                            private property <bool> asking;
+                            if !self.asking: Button { look: Look.danger; icon: @image-url("../../assets/icons/trash.svg"); text: @tr("Delete"); clicked => { parent.asking = true; } }
+                            if self.asking: Button { look: Look.danger; text: @tr("Yes, delete"); clicked => { parent.asking = false; Privacy.erase(); } }
+                            if self.asking: Button { text: @tr("Keep"); clicked => { parent.asking = false; } }
+                        }
                     }
                 }
             }

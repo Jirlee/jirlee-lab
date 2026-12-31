@@ -290,9 +290,6 @@ msgstr "Heta ku tu biqedînî dengê hoparlorê qut dike, da ku muzîk tevlî ni
 msgid "Keep a history"
 msgstr "Dîrokê biparêze"
 
-msgid "Only the text, only on this computer."
-msgstr "Tenê nivîs, tenê li ser vê komputerê."
-
 msgid "Start with the computer"
 msgstr "Bi komputerê re dest pê bike"
 
@@ -430,3 +427,72 @@ msgstr "Pêşî, daxistineke biçûk"
 
 msgid "Try it with: {}"
 msgstr "Bi vê hevokê biceribîne: {}"
+
+msgid "Covered because of a screenshot. Click to see it."
+msgstr "Ji ber wêneya ekranê hat nixumandin. Ji bo dîtinê pêl bike."
+
+msgid "Move the mouse here to read it"
+msgstr "Ji bo xwendinê mişk bîne vir"
+
+msgid "Your history is encrypted, and the password store of the desktop that holds the key is locked."
+msgstr "Dîroka te şîfrekirî ye û mifteya wê di cihê şîfreyan ê sîstemê de ye, ku niha girtî ye."
+
+msgid "Unlock"
+msgstr "Veke"
+
+msgid "The key to your history is no longer in the password store. Nobody can read it any more."
+msgstr "Mifteya dîroka te êdî ne di cihê şîfreyan de ye. Êdî kes nikare wê bixwîne."
+
+msgid "Begin a new one"
+msgstr "Ji nû ve dest pê bike"
+
+msgid "Written"
+msgstr "Hat nivîsandin"
+
+msgid "Listening. Your words stay hidden."
+msgstr "Guhdarî dike. Peyvên te veşartî dimînin."
+
+msgid "Not everything could be deleted."
+msgstr "Her tişt nehat jêbirin."
+
+msgid "Only the text, encrypted. The key is in the password store of your desktop."
+msgstr "Tenê nivîs, şîfrekirî. Mifte di cihê şîfreyan ê sîstema te de ye."
+
+msgid "Only the text, encrypted. Your desktop has no password store, so the key is in a file that only your account may read."
+msgstr "Tenê nivîs, şîfrekirî. Di sîstema te de cihê şîfreyan tune ye, loma mifte di pelekî de ye ku tenê hesabê te dikare wî bixwîne."
+
+msgid "Only the text, encrypted, and only on this computer."
+msgstr "Tenê nivîs, şîfrekirî û tenê li ser vê komputerê."
+
+msgid "Show what I say"
+msgstr "Nîşandana gotinên min"
+
+msgid "Always"
+msgstr "Her tim"
+
+msgid "Not on screenshots"
+msgstr "Ne di wêneya ekranê de"
+
+msgid "Never"
+msgstr "Qet"
+
+msgid "Your words are on every screenshot as well."
+msgstr "Peyvên te di her wêneya ekranê de jî xuya dibin."
+
+msgid "The small window only tells that it is listening. In this window your words appear under the mouse."
+msgstr "Pencereya biçûk tenê dibêje ku guhdarî dike. Di vê pencereyê de peyvên te li bin mişkê xuya dibin."
+
+msgid "On this desktop no app can notice a screenshot. If your words must not be on one, choose “Never”."
+msgstr "Li ser vê sîstemê tu bername nikare wêneya ekranê hîs bike. Eger divê peyvên te di wêneyekê de xuya nebin, “Qet” hilbijêre."
+
+msgid "Your words are covered when you press the Print key or open a program for screenshots. A click shows them again. No app can prevent every screenshot, so “Never” is safer."
+msgstr "Dema ku tu pêl bişkoka Print bikî an bernameyeke wêneyên ekranê vekî, peyvên te tên nixumandin. Pêlek wan dîsa nîşan dide. Tu bername nikare rê li her wêneyê bigire, lewma “Qet” ewletir e."
+
+msgid "Delete everything I have said"
+msgstr "Her tiştê ku min gotiye jê bibe"
+
+msgid "The history with its key, and all texts in this window. Your settings and your own words stay."
+msgstr "Dîrok bi mifteya xwe re, û hemû nivîsên di vê pencereyê de. Mîheng û peyvên te dimînin."
+
+msgid "Yes, delete"
+msgstr "Erê, jê bibe"

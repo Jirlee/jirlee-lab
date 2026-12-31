@@ -1,0 +1,18 @@
+// Keeps what was said out of the pictures that are taken of the screen.
+
+export global Privacy {
+    /// A screenshot is being taken. It stays like this until the user wants to see the words again.
+    in property <bool> covered;
+    /// Words are only shown while the mouse is over them.
+    in property <bool> careful;
+    /// Changes when the windows have been away and nothing of them is left on the screen.
+    in-out property <bool> back;
+    callback uncover();
+    callback erase();
+}
+
+/// Lies over a whole window and cannot be seen. When it changes, everything below it is painted again;
+/// otherwise only what is different would be.
+export component Repaint inherits Rectangle {
+    background: Privacy.back ? #00000000 : #ffffff00;
+}

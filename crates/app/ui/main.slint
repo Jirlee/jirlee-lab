@@ -6,18 +6,19 @@ import { Emblem, Painted } from "emblem.slint";
 import { Dock, Page } from "dock.slint";
 import { Dictation, DictationPage, Microphone } from "pages/dictation.slint";
 import { Files, FilesPage, Recording, FileStage } from "pages/files.slint";
-import { History, HistoryPage, Entry, Age } from "pages/history.slint";
+import { History, HistoryPage, Entry, Age, Lock } from "pages/history.slint";
 import { Correction, CorrectionView, Change } from "pages/correction.slint";
 import { Languages, LanguagesPage, Model, ModelStage } from "pages/languages.slint";
-import { Settings, SettingsPage, Names, Hearing } from "pages/settings.slint";
+import { Settings, SettingsPage, Names, Hearing, KeyPlace } from "pages/settings.slint";
 import { Jirlee } from "jirlee.slint";
 import { Welcome } from "welcome.slint";
 import { Panel, Stage, Trouble } from "panel.slint";
 import { Tray } from "tray.slint";
 import { Toast, ToastView, Said } from "toast.slint";
 import { Saving, Paper } from "saving.slint";
+import { Privacy, Repaint } from "privacy.slint";
 
-export { Theme, Appearance, Painted, Page, Dictation, Microphone, Files, Recording, FileStage, History, Entry, Age, Languages, Model, ModelStage, Settings, Panel, Stage, Trouble, Tray, Toast, Said, Saving, Paper, Correction, Change, Hearing, Jirlee }
+export { Theme, Appearance, Painted, Page, Dictation, Microphone, Files, Recording, FileStage, History, Entry, Age, Languages, Model, ModelStage, Settings, Panel, Stage, Trouble, Tray, Toast, Said, Saving, Paper, Correction, Change, Hearing, Jirlee, Privacy, Lock, KeyPlace }
 
 /// A page that comes up when it is opened, next to the corner.
 component Sheet inherits Rectangle {
@@ -134,4 +135,6 @@ export component MainWindow inherits Window {
             root.welcomed(language);
         }
     }
+
+    Repaint { }
 }

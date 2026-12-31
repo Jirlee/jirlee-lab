@@ -44,6 +44,15 @@ impl Correction {
         *self.entry.borrow_mut() = Some(entry);
     }
 
+    /// Closes without saving, and keeps nothing.
+    pub fn forget(&self, app: &App) {
+        let page = ui::Correction::get(&app.window);
+        page.set_open(false);
+        page.set_text("".into());
+        self.changes.clear();
+        *self.entry.borrow_mut() = None;
+    }
+
     /// Shows which words are different now.
     fn compare(&self, app: &App) {
         let entry = self.entry.borrow();

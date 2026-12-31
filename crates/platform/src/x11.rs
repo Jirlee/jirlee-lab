@@ -10,13 +10,14 @@ use x11rb::errors::ReplyError;
 use x11rb::protocol::Event;
 use x11rb::protocol::randr::ConnectionExt as _;
 use x11rb::protocol::xinput::{self, ConnectionExt as _, XIEventMask};
-use x11rb::protocol::xproto::{self, ConnectionExt as _, GrabMode, KeyButMask, Keycode, Keysym, ModMask, Window};
+use x11rb::protocol::xproto::{self, ConnectionExt as _, CreateWindowAux, GrabMode, KeyButMask, Keycode, Keysym, ModMask, Window, WindowClass};
 use x11rb::protocol::xtest::ConnectionExt as _;
 use x11rb::rust_connection::RustConnection;
 
 use crate::{Error, Key, Result};
 
 const ESCAPE: Keysym = 0xff1b;
+const PRINT: Keysym = 0xff61;
 const SHIFT: Keysym = 0xffe1;
 const INSERT: Keysym = 0xff63;
 
@@ -45,6 +46,17 @@ pub struct Keyboard {
     connection: Arc<RustConnection>,
     root: Window,
     codes: Arc<Mutex<Codes>>,
+    curtains: Arc<Mutex<Vec<Curtain>>>,
+}
+
+/// An empty window inside one of ours. While it is open, the X server shows nothing of what is painted below
+/// it. A program for screenshots is ready about 50 milliseconds after the Print key, and painting the words
+/// away can take longer than that; this takes one request. A compositor still needs a moment to follow, so on a
+/// slow one a screenshot can win.
+#[derive(Clone, Copy, Debug)]
+struct Curtain {
+    around: Window,
+    window: Window,
 }
 
 /// Where the keys are on this keyboard. A key that it does not have is `None`.
@@ -54,6 +66,7 @@ struct Codes {
     talk: Option<Keycode>,
     escape: Option<Keycode>,
     escape_taken: bool,
+    print: Option<Keycode>,
 }
 
 impl fmt::Debug for Keyboard {
@@ -69,11 +82,20 @@ impl Keyboard {
         connection.xinput_xi_query_version(2, 2)?.reply()?;
         let mask = xinput::EventMask { deviceid: xinput::Device::ALL_MASTER.into(), mask: vec![XIEventMask::RAW_KEY_PRESS | XIEventMask::RAW_KEY_RELEASE] };
         connection.xinput_xi_select_events(root, &[mask])?.check()?;
-        let codes = Codes { key, talk: find(&connection, keysym(key))?, escape: find(&connection, ESCAPE)?, escape_taken: false };
-        let keyboard = Keyboard { connection: Arc::new(connection), root, codes: Arc::new(Mutex::new(codes)) };
+        let (talk, escape, print) = (find(&connection, keysym(key))?, find(&connection, ESCAPE)?, find(&connection, PRINT)?);
+        let codes = Codes { key, talk, escape, escape_taken: false, print };
+        let keyboard = Keyboard { connection: Arc::new(connection), root, codes: Arc::new(Mutex::new(codes)), curtains: Arc::default() };
         keyboard.set_talk_key(key)?;
 
-        let (connection, codes) = (Arc::clone(&keyboard.connection), Arc::clone(&keyboard.codes));
+        let (connection, codes, curtains) = (Arc::clone(&keyboard.connection), Arc::clone(&keyboard.codes), Arc::clone(&keyboard.curtains));
+        let heard = move |connection: &RustConnection, key| {
+            if key == Key::Print
+                && let Err(e) = draw(connection, &lock(&curtains), true)
+            {
+                eprintln!("jirlee-lab: {e}");
+            }
+            heard(key);
+        };
         thread::Builder::new().name("keys".into()).spawn(move || listen(&connection, root, &codes, &heard))?;
         Ok(keyboard)
     }
@@ -91,6 +113,34 @@ impl Keyboard {
         let Some(escape) = codes.escape.filter(|_| codes.escape_taken != take) else { return Ok(()) };
         move_grab(&self.connection, self.root, (!take).then_some(escape), take.then_some(escape))?;
         codes.escape_taken = take;
+        Ok(())
+    }
+
+    /// Gets a curtain ready for each of these windows, and for no others.
+    pub fn hang_curtains(&self, windows: &[Window]) -> Result<()> {
+        let mut curtains = lock(&self.curtains);
+        for old in curtains.extract_if(.., |c| !windows.contains(&c.around)) {
+            self.connection.destroy_window(old.window)?;
+        }
+        for &around in windows {
+            if curtains.iter().any(|c| c.around == around) {
+                continue;
+            }
+            let window = self.connection.generate_id().map_err(|e| Error::Display(e.to_string()))?;
+            // as large as a window can be: what sticks out is not seen
+            let (size, like_the_other) = (i16::MAX.cast_unsigned(), 0);
+            let look = CreateWindowAux::new().background_pixel(0).border_pixel(0);
+            self.connection.create_window(like_the_other, window, around, 0, 0, size, size, 0, WindowClass::INPUT_OUTPUT, like_the_other.into(), &look)?;
+            curtains.push(Curtain { around, window });
+        }
+        self.connection.flush()?;
+        Ok(())
+    }
+
+    pub fn open_curtains(&self) -> Result<()> {
+        draw(&self.connection, &lock(&self.curtains), false)?;
+        // the answer comes when they are open, and what is painted from now on arrives
+        self.connection.get_input_focus()?.reply()?;
         Ok(())
     }
 
@@ -135,6 +185,19 @@ impl Keyboard {
     }
 }
 
+/// Draws the curtains over the windows, or away from them.
+fn draw(connection: &RustConnection, curtains: &[Curtain], over: bool) -> Result<()> {
+    for curtain in curtains {
+        if over {
+            connection.map_window(curtain.window)?;
+        } else {
+            connection.unmap_window(curtain.window)?;
+        }
+    }
+    connection.flush()?;
+    Ok(())
+}
+
 /// Gives one key back to the other windows and keeps another one from them. When some program already has
 /// that one, both see it, which is no reason to stop working.
 fn move_grab(connection: &RustConnection, root: Window, old: Option<Keycode>, new: Option<Keycode>) -> Result<()> {
@@ -153,19 +216,19 @@ fn move_grab(connection: &RustConnection, root: Window, old: Option<Keycode>, ne
 
 /// Finds the keys again after another keyboard was plugged in or its layout has changed.
 fn follow_layout(connection: &RustConnection, root: Window, codes: &mut Codes) -> Result<()> {
-    let (talk, escape) = (find(connection, keysym(codes.key))?, find(connection, ESCAPE)?);
+    let (talk, escape, print) = (find(connection, keysym(codes.key))?, find(connection, ESCAPE)?, find(connection, PRINT)?);
     if talk != codes.talk && is_taken(codes.key) {
         move_grab(connection, root, codes.talk, talk)?;
     }
     if escape != codes.escape && codes.escape_taken {
         move_grab(connection, root, codes.escape, escape)?;
     }
-    (codes.talk, codes.escape) = (talk, escape);
+    (codes.talk, codes.escape, codes.print) = (talk, escape, print);
     Ok(())
 }
 
 /// Reports keys until the X server is gone.
-fn listen(connection: &RustConnection, root: Window, codes: &Mutex<Codes>, heard: &impl Fn(Key)) {
+fn listen(connection: &RustConnection, root: Window, codes: &Mutex<Codes>, heard: &impl Fn(&RustConnection, Key)) {
     while let Ok(event) = connection.wait_for_event() {
         let is = |code: Option<Keycode>, detail: u32| code.is_some_and(|c| u32::from(c) == detail);
         let key = match event {
@@ -174,6 +237,7 @@ fn listen(connection: &RustConnection, root: Window, codes: &Mutex<Codes>, heard
                 match e.detail {
                     d if is(codes.talk, d) => Key::TalkDown,
                     d if is(codes.escape, d) => Key::Escape,
+                    d if is(codes.print, d) => Key::Print,
                     _ => Key::Other,
                 }
             }
@@ -186,7 +250,7 @@ fn listen(connection: &RustConnection, root: Window, codes: &Mutex<Codes>, heard
             }
             _ => continue,
         };
-        heard(key);
+        heard(connection, key);
     }
 }
 
@@ -231,7 +295,7 @@ pub fn has_compositor() -> bool {
     look().unwrap_or(false)
 }
 
-fn connect() -> Result<(RustConnection, Window)> {
+pub(crate) fn connect() -> Result<(RustConnection, Window)> {
     let (connection, screen) = x11rb::connect(None)?;
     let root = connection.setup().roots[screen].root;
     Ok((connection, root))
@@ -245,8 +309,8 @@ fn find(connection: &RustConnection, symbol: Keysym) -> Result<Option<Keycode>> 
     Ok((first..=last).zip(keys).find(|(_, symbols)| symbols.first() == Some(&symbol)).map(|(code, _)| code))
 }
 
-fn lock(codes: &Mutex<Codes>) -> MutexGuard<'_, Codes> {
-    codes.lock().unwrap_or_else(PoisonError::into_inner)
+fn lock<T>(shared: &Mutex<T>) -> MutexGuard<'_, T> {
+    shared.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
 #[cfg(test)]

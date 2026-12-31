@@ -1,5 +1,5 @@
 //! What Jirlee Lab needs from a Linux desktop: the talk key, the microphone, silence around it, pasting, file dialogs,
-//! starting with the session and running only once.
+//! a place for its key, a warning before screenshots, starting with the session and running only once.
 //!
 //! The window itself always runs on X11, on Wayland desktops through `XWayland`: a panel that floats
 //! above other windows without taking the cursor away from them is not possible for ordinary Wayland
@@ -15,6 +15,8 @@ pub mod instance;
 mod keyboard;
 pub mod microphone;
 mod portal;
+pub mod screenshots;
+pub mod secrets;
 mod x11;
 
 pub use clipboard::Clipboard;

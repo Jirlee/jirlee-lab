@@ -124,6 +124,13 @@ impl Dictation {
         }
     }
 
+    /// Throws away what was said last, and what is being said.
+    pub fn forget(&self, app: &App) {
+        self.cancel(app);
+        app.panel.show_text(&LiveText::default());
+        ui::Dictation::get(&app.window).set_practice("".into());
+    }
+
     /// Leaves everything as it was before the app came.
     pub fn close(&self, app: &App) {
         self.cancel(app);
@@ -135,7 +142,12 @@ impl Dictation {
         let preferences = app.preferences.borrow();
         ui::Dictation::get(&app.window).set_ready(app.store.is_ready(preferences.speech));
         self.talk.borrow_mut().set_mode(preferences.talk_mode);
-        if let Some(Err(e)) = self.keyboard.as_ref().map(|k| k.set_talk_key(preferences.talk_key)) {
+        self.with_keyboard(|keyboard| keyboard.set_talk_key(preferences.talk_key));
+    }
+
+    /// Asks something of the keyboard, if it works.
+    pub fn with_keyboard(&self, act: impl FnOnce(&Keyboard) -> jirlee_platform::Result<()>) {
+        if let Some(Err(e)) = self.keyboard.as_deref().map(act) {
             eprintln!("jirlee-lab: {e}");
         }
     }
@@ -159,6 +171,10 @@ impl Dictation {
             Key::TalkUp => self.talk.borrow_mut().release(now),
             // afterwards it belongs to the other windows again
             Key::Escape if self.running.borrow().is_some() && !self.finishing.get() => Some(Action::Cancel),
+            Key::Print => {
+                app.privacy.print_key(app);
+                self.talk.borrow_mut().other_key()
+            }
             Key::Escape | Key::Other => self.talk.borrow_mut().other_key(),
         };
         match action {
@@ -193,7 +209,9 @@ impl Dictation {
         self.levels.set_vec(vec![0.0; MOMENTS]);
         self.loudest.set(0.0);
         self.take_escape(true);
+        app.panel.veil(app.privacy.hides_words(app));
         app.panel.open(language, other_language(app).is_some());
+        app.privacy.guard(app);
         self.show_listening(app, true);
     }
 
@@ -221,9 +239,7 @@ impl Dictation {
     }
 
     fn take_escape(&self, take: bool) {
-        if let Some(Err(e)) = self.keyboard.as_ref().map(|k| k.take_escape(take)) {
-            eprintln!("jirlee-lab: {e}");
-        }
+        self.with_keyboard(|keyboard| keyboard.take_escape(take));
     }
 
     #[expect(clippy::unused_self, reason = "belongs to the others")]

@@ -1,9 +1,12 @@
 import { Theme } from "../theme.slint";
-import { Row, Label, Caption, Hint, Heading, Icon, Card, Button, IconButton, Look, ListView, SearchField, Line } from "../components.slint";
+import { Row, Label, Caption, Hint, Heading, Icon, Card, Button, IconButton, Look, ListView, SearchField, Line, Notice, Words } from "../components.slint";
 import { Names } from "settings.slint";
 import { Paper, Saving } from "../saving.slint";
 
 export enum Age { now, minutes, hours, days }
+
+/// Whether the key to the history is at hand: the password store may be closed, or the key may be gone.
+export enum Lock { open, locked, lost }
 
 export struct Entry {
     /// Where it is among all of them.
@@ -36,6 +39,9 @@ export global History {
     callback remove(place: int);
     callback clear();
     callback opened();
+    in property <Lock> lock;
+    callback unlock();
+    callback begin-again();
 }
 
 export component HistoryPage inherits VerticalLayout {
@@ -94,6 +100,17 @@ export component HistoryPage inherits VerticalLayout {
         if root.asking: Button { text: @tr("Keep"); clicked => { root.asking = false; } }
     }
 
+    if History.lock == Lock.locked: Notice {
+        text: @tr("Your history is encrypted, and the password store of the desktop that holds the key is locked.");
+        action: @tr("Unlock");
+        acted => { History.unlock(); }
+    }
+    if History.lock == Lock.lost: Notice {
+        text: @tr("The key to your history is no longer in the password store. Nobody can read it any more.");
+        action: @tr("Begin a new one");
+        acted => { History.begin-again(); }
+    }
+
     Card {
         vertical-stretch: 1;
         if History.entries.length == 0: VerticalLayout {
@@ -113,81 +130,85 @@ export component HistoryPage inherits VerticalLayout {
                     : @tr("You can turn it on in the settings.");
             }
         }
-        if History.entries.length > 0: ListView {
+        if History.entries.length > 0: Words {
             x: 8px;
             y: 8px;
             width: parent.width - 16px;
             height: parent.height - 16px;
-            for entry[index] in History.entries: VerticalLayout {
-                if index > 0: Line { }
-                GridLayout {
-                    padding: 12px;
-                    spacing-horizontal: 12px;
-                    VerticalLayout {
-                        col: Theme.column(0, 2);
-                        row: 0;
-                        horizontal-stretch: 1;
-                        spacing: 6px;
-                        Label {
-                            text: Theme.lead(entry.rtl) + entry.text;
-                            // otherwise the lines are counted for the whole row, without the buttons
-                            height: self.preferred-height;
-                            wrap: word-wrap;
-                            font-size: Theme.body + 1px;
-                            horizontal-alignment: entry.rtl ? right : left;
-                        }
-                        Row {
-                            alignment: start;
+            ListView {
+                width: 100%;
+                height: 100%;
+                for entry[index] in History.entries: VerticalLayout {
+                    if index > 0: Line { }
+                    GridLayout {
+                        padding: 12px;
+                        spacing-horizontal: 12px;
+                        VerticalLayout {
+                            col: Theme.column(0, 2);
+                            row: 0;
+                            horizontal-stretch: 1;
                             spacing: 6px;
-                            Rectangle { width: 7px; height: 7px; border-radius: 3.5px; background: Names.color(entry.language); }
-                            Caption { text: Names.languages[entry.language]; }
-                            Caption { text: "·"; }
-                            Caption {
-                                text: entry.age == Age.now ? @tr("just now")
-                                    : entry.age == Age.minutes ? @tr("{0} minute ago" | "{0} minutes ago" % entry.count, entry.number)
-                                    : entry.age == Age.hours ? @tr("{0} hour ago" | "{0} hours ago" % entry.count, entry.number)
-                                    : @tr("{0} day ago" | "{0} days ago" % entry.count, entry.number);
+                            Label {
+                                text: Theme.lead(entry.rtl) + entry.text;
+                                // otherwise the lines are counted for the whole row, without the buttons
+                                height: self.preferred-height;
+                                wrap: word-wrap;
+                                font-size: Theme.body + 1px;
+                                horizontal-alignment: entry.rtl ? right : left;
+                            }
+                            Row {
+                                alignment: start;
+                                spacing: 6px;
+                                Rectangle { width: 7px; height: 7px; border-radius: 3.5px; background: Names.color(entry.language); }
+                                Caption { text: Names.languages[entry.language]; }
+                                Caption { text: "·"; }
+                                Caption {
+                                    text: entry.age == Age.now ? @tr("just now")
+                                        : entry.age == Age.minutes ? @tr("{0} minute ago" | "{0} minutes ago" % entry.count, entry.number)
+                                        : entry.age == Age.hours ? @tr("{0} hour ago" | "{0} hours ago" % entry.count, entry.number)
+                                        : @tr("{0} day ago" | "{0} days ago" % entry.count, entry.number);
+                                }
                             }
                         }
-                    }
-                    VerticalLayout {
-                        col: Theme.column(1, 2);
-                        row: 0;
-                        alignment: start;
-                        Row {
-                            spacing: 4px;
-                            IconButton {
-                                icon: entry.starred ? @image-url("../../assets/icons/starred.svg") : @image-url("../../assets/icons/star.svg");
-                                ink: entry.starred ? Theme.amber : Theme.muted;
-                                label: @tr("Star");
-                                clicked => { History.star(entry.place); }
-                            }
-                            IconButton {
-                                icon: @image-url("../../assets/icons/edit.svg");
-                                label: @tr("Correct the text");
-                                clicked => { History.correct(entry.place); }
-                            }
-                            IconButton {
-                                icon: @image-url("../../assets/icons/copy.svg");
-                                label: @tr("Copy");
-                                clicked => { History.copy(entry.place); }
-                            }
-                            IconButton {
-                                icon: Saving.pages-icon;
-                                icon-size: 21px;
-                                label: Saving.as-pages;
-                                clicked => { History.save(entry.place, Paper.pdf); }
-                            }
-                            IconButton {
-                                icon: Saving.text-icon;
-                                icon-size: 21px;
-                                label: Saving.as-text;
-                                clicked => { History.save(entry.place, Paper.txt); }
-                            }
-                            IconButton {
-                                icon: @image-url("../../assets/icons/trash.svg");
-                                label: @tr("Delete");
-                                clicked => { History.remove(entry.place); }
+                        VerticalLayout {
+                            col: Theme.column(1, 2);
+                            row: 0;
+                            alignment: start;
+                            Row {
+                                spacing: 4px;
+                                IconButton {
+                                    icon: entry.starred ? @image-url("../../assets/icons/starred.svg") : @image-url("../../assets/icons/star.svg");
+                                    ink: entry.starred ? Theme.amber : Theme.muted;
+                                    label: @tr("Star");
+                                    clicked => { History.star(entry.place); }
+                                }
+                                IconButton {
+                                    icon: @image-url("../../assets/icons/edit.svg");
+                                    label: @tr("Correct the text");
+                                    clicked => { History.correct(entry.place); }
+                                }
+                                IconButton {
+                                    icon: @image-url("../../assets/icons/copy.svg");
+                                    label: @tr("Copy");
+                                    clicked => { History.copy(entry.place); }
+                                }
+                                IconButton {
+                                    icon: Saving.pages-icon;
+                                    icon-size: 21px;
+                                    label: Saving.as-pages;
+                                    clicked => { History.save(entry.place, Paper.pdf); }
+                                }
+                                IconButton {
+                                    icon: Saving.text-icon;
+                                    icon-size: 21px;
+                                    label: Saving.as-text;
+                                    clicked => { History.save(entry.place, Paper.txt); }
+                                }
+                                IconButton {
+                                    icon: @image-url("../../assets/icons/trash.svg");
+                                    label: @tr("Delete");
+                                    clicked => { History.remove(entry.place); }
+                                }
                             }
                         }
                     }

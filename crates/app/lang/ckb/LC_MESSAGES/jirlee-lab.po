@@ -290,9 +290,6 @@ msgstr "دەنگی بڵندگۆکە دەبڕێت تا تەواو دەبیت، ب
 msgid "Keep a history"
 msgstr "مێژوو بپارێزە"
 
-msgid "Only the text, only on this computer."
-msgstr "تەنها دەق، تەنها لەم کۆمپیوتەرەدا."
-
 msgid "Start with the computer"
 msgstr "لەگەڵ کۆمپیوتەر دەست پێ بکە"
 
@@ -430,3 +427,72 @@ msgstr "سەرەتا داگرتنێکی بچووک"
 
 msgid "Try it with: {}"
 msgstr "بەم ڕستەیە تاقی بکەرەوە: {}"
+
+msgid "Covered because of a screenshot. Click to see it."
+msgstr "بەهۆی وێنەگرتنی شاشەوە داپۆشراوە. بۆ بینینی کلیک بکە."
+
+msgid "Move the mouse here to read it"
+msgstr "بۆ خوێندنەوەی ماوسەکە بهێنە ئێرە"
+
+msgid "Your history is encrypted, and the password store of the desktop that holds the key is locked."
+msgstr "مێژووەکەت کۆدکراوە و کلیلەکەی لە شوێنی وشە نهێنییەکانی سیستەمدایە، کە ئێستا داخراوە."
+
+msgid "Unlock"
+msgstr "کردنەوە"
+
+msgid "The key to your history is no longer in the password store. Nobody can read it any more."
+msgstr "کلیلی مێژووەکەت ئیتر لە شوێنی وشە نهێنییەکاندا نییە. کەس ناتوانێت چیتر بیخوێنێتەوە."
+
+msgid "Begin a new one"
+msgstr "لە نوێوە دەست پێ بکە"
+
+msgid "Written"
+msgstr "نووسرا"
+
+msgid "Listening. Your words stay hidden."
+msgstr "گوێ دەگرێت. وشەکانت بە شاراوەیی دەمێننەوە."
+
+msgid "Not everything could be deleted."
+msgstr "نەتوانرا هەموو شتێک بسڕدرێتەوە."
+
+msgid "Only the text, encrypted. The key is in the password store of your desktop."
+msgstr "تەنها دەق، بە کۆدکراوی. کلیلەکە لە شوێنی وشە نهێنییەکانی سیستەمەکەتدایە."
+
+msgid "Only the text, encrypted. Your desktop has no password store, so the key is in a file that only your account may read."
+msgstr "تەنها دەق، بە کۆدکراوی. سیستەمەکەت شوێنی وشە نهێنییەکانی نییە، بۆیە کلیلەکە لە فایلێکدایە کە تەنها هەژماری خۆت دەتوانێت بیخوێنێتەوە."
+
+msgid "Only the text, encrypted, and only on this computer."
+msgstr "تەنها دەق، بە کۆدکراوی و تەنها لەم کۆمپیوتەرەدا."
+
+msgid "Show what I say"
+msgstr "پیشاندانی ئەوەی دەیڵێم"
+
+msgid "Always"
+msgstr "هەمیشە"
+
+msgid "Not on screenshots"
+msgstr "لە وێنەی شاشەدا نا"
+
+msgid "Never"
+msgstr "هەرگیز"
+
+msgid "Your words are on every screenshot as well."
+msgstr "وشەکانت لە هەموو وێنەیەکی شاشەشدا دەردەکەون."
+
+msgid "The small window only tells that it is listening. In this window your words appear under the mouse."
+msgstr "پەنجەرە بچووکەکە تەنها دەڵێت کە گوێ دەگرێت. لەم پەنجەرەیەدا وشەکانت لەژێر ماوسەکەدا دەردەکەون."
+
+msgid "On this desktop no app can notice a screenshot. If your words must not be on one, choose “Never”."
+msgstr "لەم سیستەمەدا هیچ بەرنامەیەک ناتوانێت هەست بە وێنەگرتنی شاشە بکات. ئەگەر نابێت وشەکانت لە وێنەدا دەربکەون، «هەرگیز» هەڵبژێرە."
+
+msgid "Your words are covered when you press the Print key or open a program for screenshots. A click shows them again. No app can prevent every screenshot, so “Never” is safer."
+msgstr "کاتێک دوگمەی Print دادەگریت یان بەرنامەیەکی وێنەگرتنی شاشە دەکەیتەوە، وشەکانت دادەپۆشرێن. بە کلیکێک دووبارە دەردەکەونەوە. هیچ بەرنامەیەک ناتوانێت ڕێگە لە هەموو وێنەگرتنێک بگرێت، بۆیە «هەرگیز» پارێزراوترە."
+
+msgid "Delete everything I have said"
+msgstr "سڕینەوەی هەموو ئەوەی گوتوومە"
+
+msgid "The history with its key, and all texts in this window. Your settings and your own words stay."
+msgstr "مێژوو لەگەڵ کلیلەکەی، و هەموو دەقەکانی ناو ئەم پەنجەرەیە. ڕێکخستنەکانت و وشەکانی خۆت دەمێننەوە."
+
+msgid "Yes, delete"
+msgstr "بەڵێ، بیسڕەوە"

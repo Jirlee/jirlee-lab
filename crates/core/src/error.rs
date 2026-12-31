@@ -49,6 +49,12 @@ pub enum Error {
     /// The recording was read but nobody speaks in it.
     #[error("no speech was found in {}", .0.display())]
     NoSpeech(PathBuf),
+    /// The history was sealed with a key that is not here.
+    #[error("the history was encrypted with another key")]
+    OtherKey,
+    /// The system gave no random numbers, or the cipher refused.
+    #[error("the encryption does not work on this computer")]
+    Encryption,
     /// The caller asked to stop.
     #[error("stopped")]
     Cancelled,

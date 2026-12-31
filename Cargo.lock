@@ -2480,6 +2480,7 @@ dependencies = [
  "flate2",
  "harfrust",
  "pdf-writer",
+ "ring",
  "rustls",
  "serde",
  "serde_json",
@@ -2512,10 +2513,12 @@ dependencies = [
  "futures",
  "jirlee-core",
  "pulseaudio",
+ "serde",
  "signal-hook",
  "tempfile",
  "thiserror 2.0.28",
  "x11rb",
+ "zbus",
 ]
 
 [[package]]

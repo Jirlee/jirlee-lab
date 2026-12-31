@@ -16,9 +16,11 @@ ashpd.workspace = true
 futures.workspace = true
 jirlee-core.workspace = true
 pulseaudio.workspace = true
+serde.workspace = true
 signal-hook.workspace = true
 thiserror.workspace = true
 x11rb.workspace = true
+zbus.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true

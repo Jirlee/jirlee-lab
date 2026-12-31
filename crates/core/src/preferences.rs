@@ -22,6 +22,19 @@ pub enum Appearance {
     Dark,
 }
 
+/// When what was said can be seen on the screen.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum WordsOnScreen {
+    /// Always, also on screenshots.
+    Always,
+    /// Until somebody takes a screenshot, as far as that can be noticed.
+    #[default]
+    UntilScreenshot,
+    /// Never while speaking, and afterwards only under the mouse.
+    Never,
+}
+
 /// Every choice in the settings. Kept as JSON; anything missing in the file has its default.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "kebab-case")]
@@ -42,6 +55,8 @@ pub struct Preferences {
     pub hush: bool,
     /// Remember what was dictated.
     pub history: bool,
+    /// When what was said can be seen.
+    pub words_on_screen: WordsOnScreen,
     /// The user has dictated something before and knows how it works.
     pub has_dictated: bool,
 }
@@ -57,6 +72,7 @@ impl Default for Preferences {
             paste: true,
             hush: false,
             history: true,
+            words_on_screen: WordsOnScreen::default(),
             has_dictated: false,
         }
     }
@@ -96,7 +112,8 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("preferences.json");
         assert_eq!(Preferences::load(&path), Preferences::default());
-        let chosen = Preferences { interface: Language::Kurmanji, talk_key: TalkKey::F9, paste: false, ..Preferences::default() };
+        let chosen =
+            Preferences { interface: Language::Kurmanji, talk_key: TalkKey::F9, paste: false, words_on_screen: WordsOnScreen::Never, ..Preferences::default() };
         chosen.save(&path).unwrap();
         assert_eq!(Preferences::load(&path), chosen);
     }
