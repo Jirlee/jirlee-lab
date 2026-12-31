@@ -185,15 +185,15 @@ jirlee-cli transcribe -f pdf talk.mp3   # pages to print or to send
 <details>
 <summary><b>In a container, with Podman or Docker</b></summary>
 
-The image holds `jirlee-cli` with the Kurdish model inside, and needs no network:
+The [image on Docker Hub](https://hub.docker.com/r/jirleelingo/jirlee-lab) holds `jirlee-cli` with the Kurdish model inside, and needs no network once you have it:
 
 ```sh
-podman build -f packaging/Containerfile -t jirlee-lab .
-podman run --rm --network none -v "$PWD:/work:z" jirlee-lab transcribe -f srt talk.mp3
+podman pull docker.io/jirleelingo/jirlee-lab
+podman run --rm --network none -v "$PWD:/work:z" docker.io/jirleelingo/jirlee-lab transcribe -f srt talk.mp3
 ```
 
 - **With Docker,** add `--user "$(id -u):$(id -g)"` to `run`, so that the written files belong to you.
-- **For English too,** build with `--build-arg MODELS="ckb en"`.
+- **For English too,** build it yourself: `podman build -f packaging/Containerfile --build-arg MODELS="ckb en" -t jirlee-lab .`
 - **What it leaves out:** `ffmpeg`, and dictation, which needs the keys, sound and windows of your desktop.
 
 </details>
