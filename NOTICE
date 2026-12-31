@@ -1,0 +1,32 @@
+Jirlee Lab, made by Team Jirlee, https://jirlee.com
+Free software under the GNU General Public License, version 3 or later (see LICENSE).
+Not affiliated with or endorsed by Telegram.
+
+This program contains or uses the work of others:
+
+tinyasr, Telegram's speech engine
+  https://github.com/dkaraush/tinyasr, commit c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+  Apache-2.0 (vendor/tinyasr/LICENSE). See vendor/tinyasr/CHANGES.md.
+
+Slint, the toolkit of the interface
+  https://slint.dev, version 1.19.1
+  Used under GPL-3.0-only. The desktop program jirlee-lab as a whole is therefore under version 3 of the
+  licence; the source files of this repository remain under version 3 or later.
+
+Vazirmatn, the font, by Saber Rastikerdar and the Vazirmatn project authors
+  https://github.com/rastikerdar/vazirmatn
+  SIL Open Font License 1.1 (crates/core/assets/fonts/OFL.txt).
+
+The microphone and the icons were drawn for this project and are under its licence.
+
+The libraries that Cargo.lock lists keep their own licences. `cargo deny check licenses` verifies them.
+
+The following are not part of this repository. The program downloads them when asked to:
+
+TinyASR speech models and language detector, by Telegram
+  https://huggingface.co/TelegramMessenger/TinyASR
+  Apache-2.0. Trained mainly on YODAS v3 (https://huggingface.co/datasets/espnet/yodas3), CC BY 3.0.
+
+Silero VAD, the speech detector
+  https://github.com/snakers4/silero-vad
+  MIT.

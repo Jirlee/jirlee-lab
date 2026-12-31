@@ -1,0 +1,11 @@
+/target/
+/vendor/tinyasr/target/
+/vendor/tinyasr/Cargo.lock
+
+# models and recordings are downloaded, never committed
+*.tzf
+*.gz
+*.part
+*.wav
+*.mp3
+/dist/
